@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { languages, Language } from '@/app/i18n';
+import { trackBookingClick } from '@/app/lib/analytics';
 import MobileMenu from './MobileMenu';
 
 export default function Header() {
@@ -67,15 +68,23 @@ export default function Header() {
     { href: '#preparation', label: t.nav.preparation },
     { href: '#training', label: t.nav.training },
     { href: '#pricing', label: t.nav.pricing },
+    { href: '#faq', label: t.nav.faq },
   ];
+
+  const isLandingPage = pathname === '/' || pathname === '/en' || pathname === '/ru';
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
 
-    // If not on the homepage, route back to homepage with hash
-    if (pathname !== '/') {
-      router.push('/' + href);
+    if (href === '#booking') {
+      trackBookingClick('header');
+    }
+
+    // If not on a landing page (e.g. /privacy), route back to the active language landing page with hash
+    if (!isLandingPage) {
+      const basePath = language === 'lt' ? '/' : `/${language}`;
+      router.push(basePath + href);
       return;
     }
 

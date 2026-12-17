@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 
 const GA_ID = 'G-23N94VFY9M';
 const CONSENT_KEY = 'cookie-consent';
+const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 
 export default function GoogleAnalyticsWrapper() {
+    const pathname = usePathname();
     const [consented, setConsented] = useState(false);
 
     useEffect(() => {
@@ -17,20 +20,17 @@ export default function GoogleAnalyticsWrapper() {
 
         checkConsent();
 
-        // Listen for storage changes (in case consent is given while component is mounted)
-        const handleStorage = () => checkConsent();
-        window.addEventListener('storage', handleStorage);
-
-        // Also poll briefly to catch same-tab changes
-        const interval = setInterval(checkConsent, 1000);
+        const handleConsentChange = () => checkConsent();
+        window.addEventListener('storage', handleConsentChange);
+        window.addEventListener('cookie-consent-changed', handleConsentChange);
 
         return () => {
-            window.removeEventListener('storage', handleStorage);
-            clearInterval(interval);
+            window.removeEventListener('storage', handleConsentChange);
+            window.removeEventListener('cookie-consent-changed', handleConsentChange);
         };
     }, []);
 
-    if (!consented) return null;
+    if (pathname?.startsWith('/admin') || !consented) return null;
 
     return (
         <>
@@ -46,6 +46,22 @@ export default function GoogleAnalyticsWrapper() {
           gtag('config', '${GA_ID}');
         `}
             </Script>
+            {FB_PIXEL_ID && (
+                <Script id="meta-pixel" strategy="afterInteractive">
+                    {`
+              !function(f,b,e,v,n,t,s)
+              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+              n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t,s)}(window, document,'script',
+              'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '${FB_PIXEL_ID}');
+              fbq('track', 'PageView');
+            `}
+                </Script>
+            )}
         </>
     );
 }

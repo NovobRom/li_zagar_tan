@@ -9,6 +9,7 @@ export const en: Translations = {
     preparation: 'Preparation & Aftercare',
     training: 'Training',
     pricing: 'Pricing',
+    faq: 'FAQ',
     reviews: 'Reviews',
     booking: 'Book Now',
   },
@@ -27,8 +28,9 @@ export const en: Translations = {
 
   // Hero Section
   hero: {
-    title: 'Perfect Tan in 20 Minutes',
-    subtitle: 'Safe, natural and long-lasting spray tan in Vilnius',
+    title: 'Spray Tan in Vilnius in 20 Minutes',
+    subtitle: 'Safe, UV-free alternative to tanning beds — natural glow for 7–10 days',
+    imageAlt: 'Spray tan in Vilnius — li_zagar_tan studio',
     features: {
       duration: 'Lasts 7-10 days',
       professional: 'Professional products',
@@ -42,6 +44,7 @@ export const en: Translations = {
     subtitle: '',
     beforeAfter: 'Before / After',
     loading: 'Photos are loading...',
+    imageAlt: 'Spray tan in Vilnius — result',
   },
 
   // Pricing Section
@@ -109,6 +112,8 @@ export const en: Translations = {
     subtitle: 'Book your appointment now and enjoy the perfect tan!',
     cta: 'Book via Treatwell',
     note: 'Quick and easy booking',
+    dmNote: 'Have questions or want a mobile spray tan in Vilnius? Message us on Instagram (LT / EN / RU):',
+    directLinkNote: 'If the booking widget does not load, book directly here:',
   },
 
   // Footer
@@ -163,7 +168,7 @@ export const en: Translations = {
         text: 'The procedure completely eliminates the risk of burns and photoaging. You get a tan without harming your skin cell DNA.',
       },
       {
-        title: 'Universality',
+        title: 'Suitable for everyone',
         text: 'Thanks to its gentle action, the procedure is safe for those with sensitive skin, as well as during pregnancy and breastfeeding.',
       },
     ],
@@ -198,7 +203,7 @@ export const en: Translations = {
       'theory in simple terms',
       'detailed breakdown of formulas, equipment and techniques',
       'practice on models',
-      'error analysis',
+      'common mistake troubleshooting',
       'recommendations for launching and promotion',
       'personal support after training',
     ],
@@ -207,6 +212,44 @@ export const en: Translations = {
     closingNote:
       'If you want to get started, I would be happy to help you enter this field beautifully and professionally.',
     cta: '📩 For detailed information and enrollment, visit my Instagram.',
+  },
+
+  // FAQ Section
+  faq: {
+    title: 'Frequently Asked Questions',
+    subtitle: 'Everything you need to know before your spray tan appointment in Vilnius',
+    items: [
+      {
+        question: 'Why choose a spray tan instead of a solarium / tanning bed?',
+        answer:
+          'Spray tanning is a completely UV-free, safe alternative to sunbeds with zero risk of sunburn or photoaging. A single 20-minute session equals up to 10 solarium visits, and the shade is tailored to your skin tone.',
+      },
+      {
+        question: 'Will my spray tan look orange or streaky?',
+        answer:
+          'No — we use professional sugarcane-derived lotions that develop into a natural golden-bronze tone without orange undertones. Following our 24-hour prep checklist and post-tan moisturizing ensures an even finish.',
+      },
+      {
+        question: 'How long does the session take and how long does the tan last?',
+        answer:
+          'The appointment takes about 20 minutes, and your tan lasts 7–10 days while fading evenly. Daily moisturizing after the first shower extends longevity by up to 30%.',
+      },
+      {
+        question: 'Is spray tanning safe during pregnancy or for sensitive skin?',
+        answer:
+          'Yes. The active ingredient is natural sugarcane DHA, which only reacts with the outermost layer of dead skin cells and does not enter the bloodstream, making it safe for sensitive skin, pregnancy, and breastfeeding.',
+      },
+      {
+        question: 'How do I book and which languages can I message in?',
+        answer:
+          'You can book 24/7 using the online Treatwell calendar on this page. If you have questions, message us on Instagram @li_zagar_tan in English, Lithuanian, or Russian.',
+      },
+      {
+        question: 'When should I book before a wedding, event, or vacation?',
+        answer:
+          'We recommend booking 1–2 days before your event or trip so the color fully develops after your first shower. Mobile spray tan appointments at your home in Vilnius are also available.',
+      },
+    ],
   },
 
   // Cookie Consent

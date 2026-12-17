@@ -9,6 +9,7 @@ export const lt: Translations = {
     preparation: 'Pasiruošimas ir priežiūra',
     training: 'Mokymai',
     pricing: 'Kainos',
+    faq: 'DUK',
     reviews: 'Atsiliepimai',
     booking: 'Registracija',
   },
@@ -27,8 +28,9 @@ export const lt: Translations = {
 
   // Hero Section
   hero: {
-    title: 'Tobulas įdegis per 20 minučių',
-    subtitle: 'Saugus, natūralus ir ilgalaikis purškiamas įdegis Vilniuje',
+    title: 'Purškiamas įdegis Vilniuje per 20 minučių',
+    subtitle: 'Saugi alternatyva soliariumui — natūralus ir ilgalaikis atspalvis 7–10 dienoms',
+    imageAlt: 'Purškiamas įdegis Vilniuje — li_zagar_tan studija',
     features: {
       duration: 'Efektas 7-10 dienų',
       professional: 'Profesionalūs produktai',
@@ -42,6 +44,7 @@ export const lt: Translations = {
     subtitle: '',
     beforeAfter: 'Prieš / Po',
     loading: 'Nuotraukos kraunamos...',
+    imageAlt: 'Purškiamas įdegis Vilniuje — rezultatas',
   },
 
   // Pricing Section
@@ -109,6 +112,8 @@ export const lt: Translations = {
     subtitle: 'Užsisakyk vizitą dabar ir mėgaukis tobulu įdegiu!',
     cta: 'Registruotis per Treatwell',
     note: 'Greitas ir paprastas rezervavimas',
+    dmNote: 'Turite klausimų arba domina iškvietimas į namus? Parašykite žinute Instagram (LT / EN / RU):',
+    directLinkNote: 'Jei kalendorius neužsikrauna, atidarykite registraciją tiesiogiai:',
   },
 
   // Footer
@@ -130,7 +135,7 @@ export const lt: Translations = {
     description:
       'Esu sertifikuota purškiamo įdegio specialistė su aistra tobulam odos atspalviui. Naudoju tik aukščiausios kokybės produktus, kad užtikrinčiau natūralų ir ilgalaikį rezultatą kiekvienai klientei.',
     procedureDescription:
-      'Profesionali kosmetinė procedūra, kurios metu specialia įranga ant kūno tepamas cukranendrių losjonas, sąveikaujantis su ragininiu odos sluoksniu ir taip suteikiantis odai tamsesnį atspalvį. Atspalvis parenkamas individualiai, atsižvelgiant į jūsų pageidavimus. Vienas seansas atstoja iki 10 soliariamo apsilankymų, užtikrinant tolygų toną ir sveiką odos spindesį.',
+      'Profesionali kosmetinė procedūra, kurios metu specialia įranga ant kūno tepamas cukranendrių losjonas, sąveikaujantis su raginiu odos sluoksniu ir taip suteikiantis odai tamsesnį atspalvį. Atspalvis parenkamas individualiai, atsižvelgiant į jūsų pageidavimus. Vienas seansas atstoja iki 10 soliariumo apsilankymų, užtikrinant tolygų toną ir sveiką odos spindesį.',
     experience: 'Patirtis',
     experienceYears: '2+ metai',
     clients: 'Patenkinti klientai',
@@ -160,11 +165,11 @@ export const lt: Translations = {
       },
       {
         title: 'Jokio ultravioleto',
-        text: 'Procedūra visiškai pašalina nudegimų ir fotosenatvinimo riziką. Įdegis gaunamas nepažeidžiant odos ląstelių DNR.',
+        text: 'Procedūra visiškai pašalina nudegimų ir fotosenėjimo riziką. Įdegis gaunamas nepažeidžiant odos ląstelių DNR.',
       },
       {
         title: 'Universalumas',
-        text: 'Dėl švelnus poveikio procedūra leidžiama turinčioms jautrią odą, taip pat nėštumo ir laktacijos metu.',
+        text: 'Dėl švelnaus poveikio procedūra leidžiama turinčioms jautrią odą, taip pat nėštumo ir laktacijos metu.',
       },
     ],
   },
@@ -199,7 +204,7 @@ export const lt: Translations = {
       'išsamus formulių, aparatūros ir technikos aptarimas',
       'praktika su modeliais',
       'klaidų analizė',
-      'rekomendacijos dėl paleidimo ir reklamavimo',
+      'rekomendacijos dėl veiklos pradžios ir reklamos',
       'asmeninis palaikymas po mokymų',
     ],
     outro:
@@ -207,6 +212,44 @@ export const lt: Translations = {
     closingNote:
       'Jei norite pradėti, mielai padėsiu jums gražiai ir kompetentingai įžengti į šią sritį.',
     cta: '📩 Dėl išsamios informacijos ir registracijos apsilankykite mano Instagram.',
+  },
+
+  // FAQ Section
+  faq: {
+    title: 'Dažniausiai užduodami klausimai',
+    subtitle: 'Viskas, ką verta žinoti prieš pirmąjį purškiamo įdegio vizitą Vilniuje',
+    items: [
+      {
+        question: 'Kuo purškiamas įdegis geresnis už soliariumą?',
+        answer:
+          'Purškiamas įdegis yra visiškai saugi alternatyva soliariumui be UV spindulių, nudegimų ir odos fotosenėjimo rizikos. Vos viena 20 minučių procedūra atstoja iki 10 apsilankymų soliariume, o atspalvis parenkamas individualiai pagal jūsų odos tipą.',
+      },
+      {
+        question: 'Ar įdegis neatrodys oranžinis ar dėmėtas?',
+        answer:
+          'Naudojame profesionalius aukštos kokybės cukranendrių losjonus, todėl atspalvis yra natūralus, be oranžinio tono. Tolygų rezultatą užtikrina teisingas odos paruošimas prieš procedūrą ir paprasta priežiūra po jos.',
+      },
+      {
+        question: 'Kiek trunka procedūra ir kiek laiko laikosi purškiamas įdegis?',
+        answer:
+          'Pati procedūra užtrunka apie 20 minučių, o įdegis išlieka 7–10 dienų ir nusiplauna tolygiai. Reguliarus odos drėkinimas lengvu kremu po pirmojo dušo prailgina efektą iki 30%.',
+      },
+      {
+        question: 'Ar purškiamas įdegis saugus nėštumo metu ir jautriai odai?',
+        answer:
+          'Taip. Pagrindinis komponentas — natūralus cukranendrių ekstraktas (DHA), veikiantis tik viršutinį odos sluoksnį ir nepatenkantis į kraujotaką, todėl procedūra tinka jautriai odai, nėštumo bei žindymo laikotarpiu.',
+      },
+      {
+        question: 'Kaip užsiregistruoti vizitui ir ar galima parašyti žinute?',
+        answer:
+          'Patogiausia pasirinkti laiką internetu per Treatwell kalendorių svetainėje bet kuriuo paros metu. Jei turite klausimų, galite parašyti žinute Instagram @li_zagar_tan — bendraujame lietuvių, anglų ir rusų kalbomis.',
+      },
+      {
+        question: 'Kada geriausia atlikti procedūrą prieš šventę, vestuves ar atostogas?',
+        answer:
+          'Geriausia atvykti likus 1–2 dienoms iki renginio ar kelionės, kad įdegis spėtų pilnai išryškėti po pirmojo dušo. Taip pat Vilniuje galimas meistrės iškvietimas į namus.',
+      },
+    ],
   },
 
   // Cookie Consent

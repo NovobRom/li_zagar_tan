@@ -20,11 +20,13 @@ export function useCookieConsent() {
 
     const accept = () => {
         localStorage.setItem(CONSENT_KEY, 'accepted');
+        window.dispatchEvent(new Event('cookie-consent-changed'));
         setConsent('accepted');
     };
 
     const decline = () => {
         localStorage.setItem(CONSENT_KEY, 'declined');
+        window.dispatchEvent(new Event('cookie-consent-changed'));
         setConsent('declined');
     };
 

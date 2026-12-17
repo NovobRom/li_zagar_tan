@@ -16,6 +16,11 @@ export interface SafetyPoint {
   text: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface Translations {
   nav: {
     about: string;
@@ -24,6 +29,7 @@ export interface Translations {
     preparation: string;
     training: string;
     pricing: string;
+    faq: string;
     reviews: string;
     booking: string;
   };
@@ -40,6 +46,7 @@ export interface Translations {
   hero: {
     title: string;
     subtitle: string;
+    imageAlt: string;
     features: {
       duration: string;
       professional: string;
@@ -51,6 +58,7 @@ export interface Translations {
     subtitle: string;
     beforeAfter: string;
     loading: string;
+    imageAlt: string;
   };
   pricing: {
     title: string;
@@ -75,6 +83,13 @@ export interface Translations {
     subtitle: string;
     cta: string;
     note: string;
+    dmNote: string;
+    directLinkNote: string;
+  };
+  faq: {
+    title: string;
+    subtitle: string;
+    items: FaqItem[];
   };
   footer: {
     brand: string;

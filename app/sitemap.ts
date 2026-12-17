@@ -1,15 +1,43 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from './config/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.lizagartan.com';
+  const now = new Date();
+  const languageAlternates = {
+    languages: {
+      lt: SITE_URL,
+      en: `${SITE_URL}/en`,
+      ru: `${SITE_URL}/ru`,
+    },
+  };
 
-    return [
-        {
-            url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 1,
-        },
-        // If you add subpages like /gallery or /services, add them here
-    ];
+  return [
+    {
+      url: SITE_URL,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 1,
+      alternates: languageAlternates,
+    },
+    {
+      url: `${SITE_URL}/en`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: languageAlternates,
+    },
+    {
+      url: `${SITE_URL}/ru`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: languageAlternates,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+  ];
 }

@@ -3,6 +3,8 @@
 import { Sparkles, Clock, Shield } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
+import { INSTAGRAM_URL, MAPS_URL } from '@/app/config/site';
+import { trackBookingClick, trackInstagramClick, trackMapsClick } from '@/app/lib/analytics';
 import Image from 'next/image';
 
 export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | null }) {
@@ -26,7 +28,7 @@ export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | n
                 {heroImageUrl ? (
                   <Image
                     src={heroImageUrl}
-                    alt="Hero Banner"
+                    alt={t.hero.imageAlt}
                     fill
                     className="object-cover"
                     priority
@@ -37,11 +39,11 @@ export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | n
                   </div>
                 )}
               </div>
-              {/* Floating badge - Visible on larger screens */}
-              <div className="hidden sm:block absolute -bottom-4 right-4 lg:-bottom-6 lg:-right-6 bg-white rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-5 rotate-3 hover:rotate-0 transition-transform">
+              {/* Floating badge - Visible on mobile and desktop */}
+              <div className="block absolute -bottom-3 right-3 sm:-bottom-4 sm:right-4 lg:-bottom-6 lg:-right-6 bg-white rounded-xl sm:rounded-2xl shadow-lg px-3 py-2 sm:p-5 rotate-2 sm:rotate-3 hover:rotate-0 transition-transform">
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold text-[#fbbf5d]">40€</div>
-                  <div className="text-xs sm:text-sm text-gray-600">{t.common.fullBody}</div>
+                  <div className="text-lg sm:text-2xl font-bold text-[#fbbf5d]">40€</div>
+                  <div className="text-[11px] sm:text-sm text-gray-600">{t.common.fullBody}</div>
                 </div>
               </div>
             </div>
@@ -80,10 +82,12 @@ export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | n
 
               {/* CTA Button */}
               <div className="space-y-3">
-                <a href="#booking" className="block">
-                  <button className="w-full sm:w-auto px-6 py-3 sm:py-4 bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-base sm:text-lg font-semibold rounded-full shadow-lg active:scale-[0.98] transition-all duration-200">
-                    {t.common.bookNow}
-                  </button>
+                <a
+                  href="#booking"
+                  onClick={() => trackBookingClick('hero')}
+                  className="inline-block w-full sm:w-auto px-6 py-3 sm:py-4 bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-base sm:text-lg font-semibold rounded-full shadow-lg active:scale-[0.98] transition-all duration-200 text-center"
+                >
+                  {t.common.bookNow}
                 </a>
                 <p className="text-sm text-gray-600 flex items-center justify-center lg:justify-start gap-2">
                   <span className="text-[#fbbf5d]">★★★★★</span>
@@ -94,9 +98,10 @@ export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | n
               {/* Contact Info */}
               <div className="pt-4 border-t border-gray-200 space-y-1.5 text-sm">
                 <a
-                  href="https://maps.google.com/?q=A.+Goštauto+g.+8,+Vilnius,+Lithuania"
+                  href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackMapsClick('hero')}
                   className="text-gray-600 hover:text-amber-600 transition-colors inline-flex items-center gap-1"
                   aria-label="Open location in Google Maps"
                 >
@@ -105,9 +110,10 @@ export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | n
                 <p className="text-gray-600">
                   📸{' '}
                   <a
-                    href="https://www.instagram.com/li_zagar_tan/"
+                    href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackInstagramClick('hero')}
                     className="text-amber-600 font-medium"
                     aria-label="Visit Instagram profile"
                   >

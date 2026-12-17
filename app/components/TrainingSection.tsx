@@ -2,6 +2,8 @@
 
 import { GraduationCap, Check } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { INSTAGRAM_URL } from '@/app/config/site';
+import { trackInstagramClick } from '@/app/lib/analytics';
 
 export default function TrainingSection() {
     const { t } = useLanguage();
@@ -56,9 +58,10 @@ export default function TrainingSection() {
                         {/* CTA */}
                         <div className="text-center">
                             <a
-                                href="https://www.instagram.com/li_zagar_tan/"
+                                href={INSTAGRAM_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackInstagramClick('training')}
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white font-semibold rounded-full shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all"
                             >
                                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

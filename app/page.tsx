@@ -1,33 +1,25 @@
-import Header from './components/Header';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import GallerySection from './components/GallerySection';
-import SafetySection from './components/SafetySection';
-import PreparationSection from './components/PreparationSection';
-import TrainingSection from './components/TrainingSection';
-import PricingSection from './components/PricingSection';
-import ReviewsSection from './components/ReviewsSection';
-import BookingSection from './components/BookingSection';
-import Footer from './components/Footer';
-import { getHeroImage } from './actions/settings';
+import { permanentRedirect } from 'next/navigation';
+import LandingPage from './components/LandingPage';
+import { getLandingMetadata } from './lib/seo';
 
-export default async function Home() {
-  const heroImageUrl = await getHeroImage();
-  return (
-    <>
-      <Header />
-      <main id="main-content">
-        <HeroSection heroImageUrl={heroImageUrl} />
-        <AboutSection />
-        <GallerySection />
-        <SafetySection />
-        <PreparationSection />
-        <TrainingSection />
-        <PricingSection />
-        <ReviewsSection />
-        <BookingSection />
-      </main>
-      <Footer />
-    </>
-  );
+export const metadata = getLandingMetadata('lt');
+
+interface HomePageProps {
+  searchParams: Promise<{ lang?: string }>;
+}
+
+export default async function Home({ searchParams }: HomePageProps) {
+  const params = await searchParams;
+
+  if (params.lang === 'en') {
+    permanentRedirect('/en');
+  }
+  if (params.lang === 'ru') {
+    permanentRedirect('/ru');
+  }
+  if (params.lang === 'lt') {
+    permanentRedirect('/');
+  }
+
+  return <LandingPage lang="lt" />;
 }

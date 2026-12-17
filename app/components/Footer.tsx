@@ -3,6 +3,8 @@
 import { MapPin, Instagram, Clock } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
+import { INSTAGRAM_URL, MAPS_URL, TREATWELL_URL } from '@/app/config/site';
+import { trackInstagramClick, trackMapsClick, trackTreatwellClick } from '@/app/lib/analytics';
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -26,9 +28,10 @@ export default function Footer() {
             <h4 className="text-base sm:text-lg font-semibold text-white mb-3">{t.footer.contact}</h4>
             <div className="space-y-2">
               <a
-                href="https://maps.google.com/?q=A.+Goštauto+g.+8,+Vilnius,+Lithuania"
+                href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMapsClick('footer')}
                 className="flex items-start justify-center sm:justify-start gap-2 text-gray-400 hover:text-amber-400 transition-colors text-sm"
               >
                 <MapPin className="w-4 h-4 text-[#fbbf5d] flex-shrink-0 mt-0.5" />
@@ -46,9 +49,10 @@ export default function Footer() {
             <h4 className="text-base sm:text-lg font-semibold text-white mb-3">{t.footer.followUs}</h4>
             <div className="flex flex-col items-center sm:items-start gap-4">
               <a
-                href="https://www.instagram.com/li_zagar_tan/"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackInstagramClick('footer')}
                 className="inline-flex items-center gap-3 text-gray-400 hover:text-[#fbbf5d] transition-colors"
                 aria-label="Instagram profile"
               >
@@ -59,9 +63,10 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://www.treatwell.lt/salonas/purskiamas-idegis-by-li-zagar-tan/"
+                href={TREATWELL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackTreatwellClick('footer')}
                 className="inline-flex items-center gap-2 text-gray-400 hover:text-[#fbbf5d] transition-colors text-sm"
                 aria-label="Book on Treatwell"
               >

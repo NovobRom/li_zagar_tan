@@ -5,6 +5,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 
 import { useState, useEffect } from 'react';
 import { getProfilePhoto } from '@/app/actions/settings';
+import { trackBookingClick } from '@/app/lib/analytics';
 import Image from 'next/image';
 import { blurDataURL } from '@/app/lib/shimmer';
 
@@ -123,6 +124,7 @@ export default function AboutSection() {
             <div className="pt-2">
               <a
                 href="#booking"
+                onClick={() => trackBookingClick('about')}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white font-semibold rounded-full shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all"
               >
                 {t.common.bookNow}

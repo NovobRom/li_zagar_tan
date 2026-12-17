@@ -2,6 +2,8 @@
 
 import { getPhotos } from '@/app/actions/gallery';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { INSTAGRAM_URL } from '@/app/config/site';
+import { trackInstagramClick } from '@/app/lib/analytics';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { blurDataURL } from '@/app/lib/shimmer';
@@ -62,14 +64,14 @@ export default function GallerySection() {
           </div>
         ) : galleryItems.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
-            {galleryItems.map((item) => (
+            {galleryItems.map((item, index) => (
               <div
                 key={item.id}
                 className="group relative aspect-square bg-gradient-to-br from-amber-100 to-orange-200 rounded-xl sm:rounded-2xl overflow-hidden shadow-md active:scale-[0.98] transition-all duration-200"
               >
                 <Image
                   src={item.image_url}
-                  alt={`Spray tan result ${item.id}`}
+                  alt={`${t.gallery.imageAlt} ${index + 1}`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 50vw, 33vw"
@@ -90,9 +92,10 @@ export default function GallerySection() {
         {/* Instagram CTA */}
         <div className="text-center mt-8 sm:mt-12">
           <a
-            href="https://www.instagram.com/li_zagar_tan/"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackInstagramClick('gallery')}
             className="inline-flex items-center gap-2 text-amber-600 font-medium text-sm sm:text-base hover:text-amber-700 transition-colors"
             aria-label="View more photos on Instagram"
           >

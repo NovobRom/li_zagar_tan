@@ -1,6 +1,14 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useCallback,
+  useEffect,
+  useSyncExternalStore,
+  ReactNode,
+} from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { translations, Language, Translations } from '@/app/i18n';
 
 interface LanguageContextType {
@@ -16,27 +24,69 @@ interface LanguageProviderProps {
   defaultLanguage?: Language;
 }
 
-export function LanguageProvider({ children, defaultLanguage = 'lt' }: LanguageProviderProps) {
-  const [language, setLanguageState] = useState<Language>(defaultLanguage);
+function getRouteLanguage(pathname: string | null): Language | null {
+  if (pathname === '/en') return 'en';
+  if (pathname === '/ru') return 'ru';
+  if (pathname === '/') return 'lt';
+  return null;
+}
 
-  const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('language', lang);
-    document.cookie = `language=${lang}; path=/; max-age=31536000`; // 1 year
-  }, []);
+function isLanguage(value: string | null): value is Language {
+  return value === 'lt' || value === 'ru' || value === 'en';
+}
+
+function subscribeLanguageStore(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('language-changed', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('language-changed', callback);
+  };
+}
+
+export function LanguageProvider({ children, defaultLanguage = 'lt' }: LanguageProviderProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const routeLanguage = getRouteLanguage(pathname);
+
+  const storedLanguage = useSyncExternalStore(
+    subscribeLanguageStore,
+    () => {
+      const saved = localStorage.getItem('language');
+      if (isLanguage(saved)) return saved;
+      const browserLang = navigator.language.split('-')[0];
+      return isLanguage(browserLang) ? browserLang : defaultLanguage;
+    },
+    () => defaultLanguage
+  );
+
+  const language: Language = routeLanguage ?? storedLanguage;
+
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('language', lang);
+        document.cookie = `language=${lang}; path=/; max-age=31536000`;
+        window.dispatchEvent(new Event('language-changed'));
+      }
+
+      if (routeLanguage !== null) {
+        const targetPath = lang === 'lt' ? '/' : `/${lang}`;
+        if (pathname !== targetPath) {
+          router.push(targetPath);
+        }
+      }
+    },
+    [pathname, routeLanguage, router]
+  );
 
   useEffect(() => {
-    const saved = localStorage.getItem('language') as Language;
-    if (saved && (saved === 'en' || saved === 'lt' || saved === 'ru')) {
-      setLanguageState(saved);
-    } else {
-      // Auto-detect browser language
-      const browserLang = navigator.language.split('-')[0] as Language;
-      if (['en', 'lt', 'ru'].includes(browserLang)) {
-        setLanguage(browserLang);
-      }
+    document.documentElement.lang = language;
+    if (routeLanguage !== null) {
+      localStorage.setItem('language', routeLanguage);
+      document.cookie = `language=${routeLanguage}; path=/; max-age=31536000`;
     }
-  }, [setLanguage]);
+  }, [language, routeLanguage]);
 
   const t = translations[language];
 

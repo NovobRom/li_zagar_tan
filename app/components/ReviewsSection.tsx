@@ -3,6 +3,8 @@
 import { Star } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
+import { TREATWELL_URL } from '@/app/config/site';
+import { trackTreatwellClick } from '@/app/lib/analytics';
 
 export default function ReviewsSection() {
   const { t } = useLanguage();
@@ -64,9 +66,10 @@ export default function ReviewsSection() {
         {/* Treatwell Link */}
         <div className="text-center mt-8 sm:mt-12">
           <a
-            href="https://www.treatwell.lt/salonas/purskiamas-idegis-by-li-zagar-tan/"
+            href={TREATWELL_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackTreatwellClick('reviews')}
             className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 border-2 border-amber-500 text-amber-600 font-medium rounded-full text-sm sm:text-base active:bg-amber-50 transition-colors"
           >
             {t.reviews.viewAll}

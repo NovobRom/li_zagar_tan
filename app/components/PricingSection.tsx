@@ -2,6 +2,8 @@
 
 import { Clock } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { INSTAGRAM_URL } from '@/app/config/site';
+import { trackBookingClick, trackInstagramClick } from '@/app/lib/analytics';
 
 export default function PricingSection() {
   const { t } = useLanguage();
@@ -79,12 +81,12 @@ export default function PricingSection() {
                 </div>
 
                 {/* CTA Button */}
-                <a href="#booking" className="block mt-auto">
-                  <button
-                    className="w-full py-3 px-6 rounded-full font-semibold text-sm sm:text-base transition-all duration-200 active:scale-[0.98] bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white shadow-md"
-                  >
-                    {t.common.bookNow}
-                  </button>
+                <a
+                  href="#booking"
+                  onClick={() => trackBookingClick('pricing', service.name)}
+                  className="block mt-auto w-full py-3 px-6 rounded-full font-semibold text-sm sm:text-base text-center transition-all duration-200 active:scale-[0.98] bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white shadow-md hover:from-amber-600 hover:to-orange-600"
+                >
+                  {t.common.bookNow}
                 </a>
               </div>
             </div>
@@ -96,9 +98,10 @@ export default function PricingSection() {
           <p className="text-[#333333] text-sm sm:text-base max-w-2xl mx-auto">
             {t.pricing.homeService}{' '}
             <a
-              href="https://www.instagram.com/li_zagar_tan/"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackInstagramClick('pricing_home_service')}
               className="text-amber-600 font-medium hover:text-amber-700 transition-colors"
             >
               {t.common.instagram}
