@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
@@ -13,6 +13,13 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Dismissing the menu returns focus to the button that opened it
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+    menuButtonRef.current?.focus();
+  }, []);
 
   // Handle scroll effect
   useEffect(() => {
@@ -45,10 +52,10 @@ export default function Header() {
     return () => sections.forEach((section) => observer.unobserve(section));
   }, []);
 
-  // Close menu on resize to desktop
+  // Close menu on resize to desktop (same width as --breakpoint-nav in globals.css)
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1100) {
         setIsMenuOpen(false);
       }
     };
@@ -110,9 +117,9 @@ export default function Header() {
             main.scrollIntoView({ behavior: 'smooth' });
           }
         }}
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-[100] focus-visible:px-4 focus-visible:py-2 focus-visible:bg-amber-600 focus-visible:text-white focus-visible:rounded-md focus-visible:shadow-lg focus-visible:outline-none"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-[100] focus-visible:px-4 focus-visible:py-2 focus-visible:bg-ink focus-visible:text-white focus-visible:rounded-md focus-visible:shadow-lg"
       >
-        Skip to main content
+        {t.a11y.skipToContent}
       </button>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md' : 'bg-white/90 backdrop-blur-md shadow-sm'
@@ -125,22 +132,22 @@ export default function Header() {
               <a
                 href="#hero"
                 onClick={(e) => handleNavClick(e, '#hero')}
-                className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-600 via-[#fbbf5d] to-orange-600 bg-clip-text text-transparent"
+                className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-700 via-brand-copper to-orange-700 bg-clip-text text-transparent"
               >
                 {t.footer.brand}
               </a>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
+            <nav className="hidden nav:flex items-center gap-4 xl:gap-7">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={`whitespace-nowrap font-medium transition-colors text-[14px] xl:text-[15px] ${activeSection === item.href
-                    ? 'text-amber-600'
-                    : 'text-gray-600 hover:text-amber-600'
+                    ? 'text-amber-700'
+                    : 'text-gray-600 hover:text-amber-700'
                     }`}
                 >
                   {item.label}
@@ -149,7 +156,7 @@ export default function Header() {
               <a
                 href="#booking"
                 onClick={(e) => handleNavClick(e, '#booking')}
-                className="whitespace-nowrap px-4 py-1.5 xl:py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-full text-[14px] xl:text-[15px] hover:from-amber-600 hover:to-orange-600 transition-all"
+                className="whitespace-nowrap px-4 py-1.5 xl:py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-ink font-semibold rounded-full text-[14px] xl:text-[15px] hover:from-amber-600 hover:to-orange-600 transition-all"
               >
                 {t.nav.booking}
               </a>
@@ -164,8 +171,8 @@ export default function Header() {
                     key={lang.code}
                     onClick={() => setLanguage(lang.code as Language)}
                     className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium transition-all ${language === lang.code
-                      ? 'bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white shadow-md'
-                      : 'text-[#333333] hover:bg-gray-200'
+                      ? 'bg-gradient-to-r from-amber-500 via-brand-gold to-orange-500 text-ink shadow-md'
+                      : 'text-ink-soft hover:bg-gray-200'
                       }`}
                   >
                     {lang.name}
@@ -175,9 +182,10 @@ export default function Header() {
 
               {/* Hamburger Menu Button - Mobile only */}
               <button
+                ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden p-2 text-gray-600 hover:text-amber-600 transition-colors"
-                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                className="nav:hidden p-2 text-gray-600 hover:text-amber-700 transition-colors"
+                aria-label={isMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
               >
@@ -192,12 +200,14 @@ export default function Header() {
 
       <MobileMenu
         isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
+        onClose={closeMenu}
         navItems={navItems}
         activeSection={activeSection}
         onNavClick={handleNavClick}
         brandName={t.footer.brand}
         bookingLabel={t.nav.booking}
+        menuLabel={t.a11y.menu}
+        closeLabel={t.a11y.closeMenu}
       />
     </>
   );

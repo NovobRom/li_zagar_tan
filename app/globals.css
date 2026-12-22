@@ -1,11 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  /* Fill colour: buttons, badges, icons, stars. Too light to be text on a light background (1.65:1). */
+  --color-brand-gold: #fbbf5d;
+  /* Middle of the gradient headings. Large text only (3.5:1 on cream); use amber-700 for small gold text. */
+  --color-brand-copper: #cc6600;
+  /* Headings, and any text or icon placed on gold. */
+  --color-ink: #171717;
+  /* Paragraphs. */
+  --color-ink-soft: #333333;
+
+  /* 1100px: the narrowest width where the full Russian and Lithuanian nav fits. */
+  --breakpoint-nav: 68.75rem;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717; /* Headings color */
   --text-body: #333333;
   --text-muted: #9ca3af;
-  --premium-gold: #fbbf5d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,10 +47,12 @@ body {
   }
 }
 
-/* Focus states */
-:focus-visible {
-  outline: 2px solid var(--premium-gold);
-  outline-offset: 2px;
+/* Focus states. Dark surfaces set --focus-ring to gold; ink would vanish there. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-ink));
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

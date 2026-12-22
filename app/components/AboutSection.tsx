@@ -67,7 +67,7 @@ export default function AboutSection({ profilePhotoUrl }: { profilePhotoUrl: str
             </div>
 
             {/* Description */}
-            <p className="text-[#333333] leading-relaxed text-base sm:text-lg">
+            <p className="text-ink-soft leading-relaxed text-base sm:text-lg">
               {t.about.description}
             </p>
 
@@ -80,7 +80,7 @@ export default function AboutSection({ profilePhotoUrl }: { profilePhotoUrl: str
                   key={index}
                   className="min-w-0 text-center p-3 sm:p-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl sm:rounded-2xl"
                 >
-                  <div className="text-xl sm:text-2xl font-bold text-[#fbbf5d] break-words">
+                  <div className="text-xl sm:text-2xl font-bold text-amber-700 break-words">
                     {stat.value}
                   </div>
                   <div className="text-xs sm:text-sm text-gray-600 mt-1">
@@ -99,7 +99,7 @@ export default function AboutSection({ profilePhotoUrl }: { profilePhotoUrl: str
                     key={index}
                     className="flex items-center gap-2 px-4 py-2 bg-white border border-amber-200 rounded-full shadow-sm"
                   >
-                    <Icon className="w-4 h-4 text-[#fbbf5d]" />
+                    <Icon className="w-4 h-4 text-brand-gold" />
                     <span className="text-sm font-medium text-gray-700">
                       {quality.text}
                     </span>
@@ -113,7 +113,7 @@ export default function AboutSection({ profilePhotoUrl }: { profilePhotoUrl: str
               <a
                 href="#booking"
                 onClick={() => trackBookingClick('about')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 via-[#fbbf5d] to-orange-500 text-white font-semibold rounded-full shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 via-brand-gold to-orange-500 text-ink font-semibold rounded-full shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all"
               >
                 {t.common.bookNow}
                 <svg

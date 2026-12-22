@@ -110,10 +110,8 @@ export const lt: Translations = {
   booking: {
     title: 'Pasiruošusi spinduliuoti?',
     subtitle: 'Užsisakyk vizitą dabar ir mėgaukis tobulu įdegiu!',
-    cta: 'Registruotis per Treatwell',
     note: 'Greitas ir paprastas rezervavimas',
-    dmNote: 'Turite klausimų arba domina iškvietimas į namus? Parašykite žinute Instagram (LT / EN / RU):',
-    directLinkNote: 'Jei kalendorius neužsikrauna, atidarykite registraciją tiesiogiai:',
+    dmNote: 'Turite klausimų arba domina iškvietimas į namus? Parašykite žinutę Instagram (LT / EN / RU):',
   },
 
   // Footer
@@ -250,6 +248,16 @@ export const lt: Translations = {
           'Geriausia atvykti likus 1–2 dienoms iki renginio ar kelionės, kad įdegis spėtų pilnai išryškėti po pirmojo dušo. Taip pat Vilniuje galimas meistrės iškvietimas į namus.',
       },
     ],
+  },
+
+  // Screen-reader labels
+  a11y: {
+    skipToContent: 'Pereiti prie turinio',
+    menu: 'Meniu',
+    openMenu: 'Atidaryti meniu',
+    closeMenu: 'Uždaryti meniu',
+    starRating: 'Įvertinimas: {rating} iš 5',
+    cookieConsent: 'Slapukų sutikimas',
   },
 
   // Cookie Consent

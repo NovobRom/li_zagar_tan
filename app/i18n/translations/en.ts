@@ -110,10 +110,8 @@ export const en: Translations = {
   booking: {
     title: 'Ready to Glow?',
     subtitle: 'Book your appointment now and enjoy the perfect tan!',
-    cta: 'Book via Treatwell',
     note: 'Quick and easy booking',
     dmNote: 'Have questions or want a mobile spray tan in Vilnius? Message us on Instagram (LT / EN / RU):',
-    directLinkNote: 'If the booking widget does not load, book directly here:',
   },
 
   // Footer
@@ -250,6 +248,16 @@ export const en: Translations = {
           'We recommend booking 1–2 days before your event or trip so the color fully develops after your first shower. Mobile spray tan appointments at your home in Vilnius are also available.',
       },
     ],
+  },
+
+  // Screen-reader labels
+  a11y: {
+    skipToContent: 'Skip to main content',
+    menu: 'Menu',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    starRating: 'Rating: {rating} out of 5',
+    cookieConsent: 'Cookie consent',
   },
 
   // Cookie Consent
