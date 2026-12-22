@@ -3,7 +3,7 @@
 import { MapPin, Instagram, Clock } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
-import { INSTAGRAM_URL, MAPS_URL, TREATWELL_URL } from '@/app/config/site';
+import { INSTAGRAM_URL, MAPS_URL, TREATWELL_BOOKING_URL } from '@/app/config/site';
 import { trackInstagramClick, trackMapsClick, trackTreatwellClick } from '@/app/lib/analytics';
 
 export default function Footer() {
@@ -61,9 +61,9 @@ export default function Footer() {
               </a>
 
               <a
-                href={TREATWELL_URL}
+                href={TREATWELL_BOOKING_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 onClick={() => trackTreatwellClick('footer')}
                 className="inline-flex items-center gap-2 text-white/70 hover:text-brand-gold transition-colors text-sm"
               >
