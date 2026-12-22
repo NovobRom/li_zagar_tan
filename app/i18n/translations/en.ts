@@ -176,8 +176,8 @@ export const en: Translations = {
         text: 'The procedure completely eliminates the risk of burns and photoaging. You get a tan without harming your skin cell DNA.',
       },
       {
-        title: 'Suitable for everyone',
-        text: 'Thanks to its gentle action, the procedure is safe for those with sensitive skin, as well as during pregnancy and breastfeeding.',
+        title: 'For sensitive skin',
+        text: 'Thanks to its gentle action, the procedure also suits those with sensitive skin.',
       },
     ],
   },
@@ -249,9 +249,9 @@ export const en: Translations = {
           'The appointment takes about 20 minutes, and your tan lasts 7–10 days while fading evenly. Daily moisturizing after the first shower extends longevity by up to 30%.',
       },
       {
-        question: 'Is spray tanning safe during pregnancy or for sensitive skin?',
+        question: 'Is spray tanning suitable for sensitive skin?',
         answer:
-          'Yes. The active ingredient is natural sugarcane DHA, which only reacts with the outermost layer of dead skin cells and does not enter the bloodstream, making it safe for sensitive skin, pregnancy, and breastfeeding.',
+          'Yes. The active ingredient is natural sugarcane DHA, which only reacts with the outermost layer of dead skin cells and does not enter the bloodstream, so it also suits sensitive skin.',
       },
       {
         question: 'How do I book and which languages can I message in?',

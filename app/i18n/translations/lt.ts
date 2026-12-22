@@ -176,8 +176,8 @@ export const lt: Translations = {
         text: 'Procedūra visiškai pašalina nudegimų ir fotosenėjimo riziką. Įdegis gaunamas nepažeidžiant odos ląstelių DNR.',
       },
       {
-        title: 'Universalumas',
-        text: 'Dėl švelnaus poveikio procedūra leidžiama turinčioms jautrią odą, taip pat nėštumo ir laktacijos metu.',
+        title: 'Jautriai odai',
+        text: 'Dėl švelnaus poveikio procedūra tinka ir turinčioms jautrią odą.',
       },
     ],
   },
@@ -249,9 +249,9 @@ export const lt: Translations = {
           'Pati procedūra užtrunka apie 20 minučių, o įdegis išlieka 7–10 dienų ir nusiplauna tolygiai. Reguliarus odos drėkinimas lengvu kremu po pirmojo dušo prailgina efektą iki 30%.',
       },
       {
-        question: 'Ar purškiamas įdegis saugus nėštumo metu ir jautriai odai?',
+        question: 'Ar purškiamas įdegis tinka jautriai odai?',
         answer:
-          'Taip. Pagrindinis komponentas — natūralus cukranendrių ekstraktas (DHA), veikiantis tik viršutinį odos sluoksnį ir nepatenkantis į kraujotaką, todėl procedūra tinka jautriai odai, nėštumo bei žindymo laikotarpiu.',
+          'Taip. Pagrindinis komponentas — natūralus cukranendrių ekstraktas (DHA), veikiantis tik viršutinį odos sluoksnį ir nepatenkantis į kraujotaką, todėl procedūra tinka ir jautriai odai.',
       },
       {
         question: 'Kaip užsiregistruoti vizitui ir ar galima parašyti žinute?',
