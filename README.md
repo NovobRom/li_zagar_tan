@@ -22,8 +22,8 @@ Marketing site for **li_zagar_tan**, a professional spray-tan studio in Vilnius.
 
 | Category | Technology | Version |
 | --- | --- | --- |
-| Framework | [Next.js](https://nextjs.org/) (App Router, Turbopack) | 16.1.6 |
-| UI | [React](https://react.dev/) | 19.2.3 |
+| Framework | [Next.js](https://nextjs.org/) (App Router, Turbopack) | 16.5.3 |
+| UI | [React](https://react.dev/) | 19.3.1 |
 | Language | [TypeScript](https://www.typescriptlang.org/) (strict) | ^5 |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) | ^4 |
 | Fonts | Geist Sans & Mono via `next/font` (self-hosted) | — |
