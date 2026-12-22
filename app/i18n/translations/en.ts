@@ -65,7 +65,7 @@ export const en: Translations = {
       },
       contouring: {
         name: 'Contouring',
-        description: 'Highlights body contours and visually slims the figure',
+        description: 'Highlights body contours and visually slims the figure. Only available together with a full body tan.',
         price: 10,
         duration: '15 min',
       },
@@ -87,21 +87,22 @@ export const en: Translations = {
     subtitle: '',
     reviewsList: [
       {
-        name: 'Anna K.',
+        name: 'Eglė',
         rating: 5,
-        text: 'Amazing result! The tan looks so natural, nobody believed it was a spray. Highly recommend!',
+        text: 'A very pleasant girl. She explained everything and gave me a leaflet on what to do after the procedure. I recommend her!',
       },
       {
-        name: 'Maria S.',
+        name: 'Aistė',
         rating: 5,
-        text: 'Very pleasant atmosphere and professional service. The tan lasted 9 days. Will definitely return!',
+        text: 'I really liked it! Liza is super nice, and the tan is beautiful and well done.',
       },
       {
-        name: 'Kate V.',
+        name: 'Ugnė',
         rating: 5,
-        text: 'Perfect shade for my skin type. The specialist is very attentive and explains everything about aftercare.',
+        text: 'Tidy, very pleasant service, I recommend it!',
       },
     ],
+    translationNote: 'Reviews from Treatwell, translated from Lithuanian.',
     viewAll: 'All reviews on Treatwell',
   },
 
@@ -155,7 +156,7 @@ export const en: Translations = {
     points: [
       {
         title: 'Natural composition',
-        text: 'The main component is sugarcane extract (DHA). It is a natural organic substance officially recognized as safe worldwide (FDA, SCCS).',
+        text: 'The main component is sugarcane extract (DHA). It is a natural organic substance that is safe for the body.',
       },
       {
         title: 'Surface-level action',
