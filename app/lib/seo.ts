@@ -37,6 +37,10 @@ const metadataByLanguage: Record<
   },
 };
 
+export function getLandingTitle(lang: Language): string {
+  return metadataByLanguage[lang].title;
+}
+
 export function getLandingMetadata(lang: Language): Metadata {
   const entry = metadataByLanguage[lang] || metadataByLanguage.lt;
   const canonicalPath = lang === 'lt' ? '/' : `/${lang}`;

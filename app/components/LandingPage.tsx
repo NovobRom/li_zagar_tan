@@ -19,7 +19,7 @@ interface LandingPageProps {
 }
 
 export default async function LandingPage({ lang }: LandingPageProps) {
-  const { heroImageUrl, profilePhotoUrl, photos } = await getLandingData(lang);
+  const { heroImageUrl, profilePhotoUrl, photos } = await getLandingData();
 
   return (
     <>

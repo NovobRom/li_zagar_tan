@@ -1,13 +1,47 @@
 'use client';
 
-import { useEffect } from 'react';
-import Script from 'next/script';
+import { useEffect, useRef } from 'react';
+
+const WIDGET_SCRIPT_URL =
+  'https://book.treatwell.lt/common/venue-menu/javascript/widget-button.js?v1';
 
 interface TreatwellWidgetProps {
   className?: string;
 }
 
 export default function TreatwellWidget({ className = '' }: TreatwellWidgetProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // The Treatwell script builds the iframe once per page load: it sets window.wahanda and does
+  // nothing while that exists, and next/script never re-runs a loaded script. After a client-side
+  // remount the calendar stayed blank, so each mount clears the flag and loads the script itself.
+  useEffect(() => {
+    const container = containerRef.current;
+    const script = document.createElement('script');
+    script.src = WIDGET_SCRIPT_URL;
+    script.async = true;
+
+    const loadWidget = () => {
+      delete (window as Window & { wahanda?: unknown }).wahanda;
+      document.body.appendChild(script);
+    };
+
+    if (document.readyState === 'complete') {
+      loadWidget();
+    } else {
+      window.addEventListener('load', loadWidget, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('load', loadWidget);
+      script.remove();
+      container?.replaceChildren();
+      // Handlers set by the script; they throw on every scroll once the iframe is gone
+      window.onscroll = null;
+      window.onresize = null;
+    };
+  }, []);
+
   useEffect(() => {
     const link = document.createElement('link');
     link.type = 'text/css';
@@ -54,15 +88,11 @@ export default function TreatwellWidget({ className = '' }: TreatwellWidgetProps
   return (
     <div className={`w-full max-w-full min-w-0 overflow-x-hidden ${className}`}>
       <div
+        ref={containerRef}
         id="wahanda-online-booking-widget-iframe"
         data-widget-url="https://book.treatwell.lt/salonas/472902/meniu/"
         className="w-full max-w-full min-w-0 bg-white rounded-2xl overflow-hidden"
         style={{ minHeight: '600px' }}
-      />
-
-      <Script
-        src="https://book.treatwell.lt/common/venue-menu/javascript/widget-button.js?v1"
-        strategy="lazyOnload"
       />
     </div>
   );

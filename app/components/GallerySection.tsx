@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { blurDataURL } from '@/app/lib/shimmer';
 
 export default function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <section id="gallery" className="py-14 sm:py-24 bg-espresso [--focus-ring:var(--color-brand-gold)]">
@@ -38,7 +38,7 @@ export default function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
               <div key={photo.id} className="group relative aspect-[3/4] bg-espresso-deep rounded-lg overflow-hidden">
                 <Image
                   src={photo.url}
-                  alt={photo.alt ?? `${t.gallery.imageAlt} ${index + 1}`}
+                  alt={photo.alt[language] ?? `${t.gallery.imageAlt} ${index + 1}`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   sizes="(max-width: 767px) 50vw, (max-width: 1280px) 25vw, 300px"
