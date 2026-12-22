@@ -87,19 +87,28 @@ export const lt: Translations = {
     subtitle: '',
     reviewsList: [
       {
-        name: 'Eglė',
-        rating: 5,
-        text: 'Labai maloni mergina. Viską paaiškino, davė atmintinę, kaip elgtis po procedūros. Rekomenduoju!',
+        name: 'Julija',
+        text: 'Labai patiko! 🤎 Spalva gavosi tolygi, natūrali. Procedūra greita, maloni, o rezultatas pranoko lūkesčius, tikra išsigelbėjimo priemonė prieš svarbią šventę. 🌸✨ Tikrai kartosiu dar!',
       },
       {
-        name: 'Aistė',
-        rating: 5,
-        text: 'Labai patiko! Ir Liza super maloni ir įdegis gražus bei kokybiškai atliktas.',
+        name: 'Violeta',
+        text: 'Pas Liza lankiausi pirmą kartą, įdegis gavosi tolygus ir sulaukiau daug komplimentų! Tik geriausios rekomendacijos, apsilankysiu netrukus ir vėl! ☺️☀️',
       },
       {
-        name: 'Ugnė',
-        rating: 5,
-        text: 'Tvarkinga, labai malonus aptarnavimas rekomenduoju!',
+        name: 'Džordana',
+        text: 'Ačiū. Puikiai. Grisiu butinai,praėjo savaitė, o įdegis laikosi dar.',
+      },
+      {
+        name: 'Kamilė',
+        text: 'Neįsivaizduoju geresnės meistrės pirmam kartui 🌸 visos procedūros metu aiškino kiekvieną žingsnį ir užtikrino, kad jausčiausi gerai 😊 Ačiū!',
+      },
+      {
+        name: 'Margarita',
+        text: 'Antrojo vizito metu pakoregavome atspalvį ir viskas pavyko ten dar labiau nei pirmą. Labai puikus rezultatas, puiki meistrė',
+      },
+      {
+        name: 'Auksė',
+        text: 'Esu be galo patenkinta atlikta procedūra! Jau ne pirmą kartą lankausi pas Lizą – ji labai nuoširdi, kruopšti ir tikra savo srities profesionalė. Visada malonu sugrįžti! 💗',
       },
     ],
     translationNote: '',
@@ -263,7 +272,6 @@ export const lt: Translations = {
     menu: 'Meniu',
     openMenu: 'Atidaryti meniu',
     closeMenu: 'Uždaryti meniu',
-    starRating: 'Įvertinimas: {rating} iš 5',
     cookieConsent: 'Slapukų sutikimas',
   },
 

@@ -87,19 +87,28 @@ export const en: Translations = {
     subtitle: '',
     reviewsList: [
       {
-        name: 'Eglė',
-        rating: 5,
-        text: 'A very pleasant girl. She explained everything and gave me a leaflet on what to do after the procedure. I recommend her!',
+        name: 'Julija',
+        text: 'I loved it! 🤎 The colour came out even and natural. The session was quick and pleasant, and the result exceeded my expectations, a real lifesaver before an important celebration. 🌸✨ I will definitely do it again!',
       },
       {
-        name: 'Aistė',
-        rating: 5,
-        text: 'I really liked it! Liza is super nice, and the tan is beautiful and well done.',
+        name: 'Violeta',
+        text: 'It was my first visit to Liza, the tan came out even and I got lots of compliments! Only the best recommendations, I will be back soon! ☺️☀️',
       },
       {
-        name: 'Ugnė',
-        rating: 5,
-        text: 'Tidy, very pleasant service, I recommend it!',
+        name: 'Džordana',
+        text: 'Thank you. Excellent. I will definitely come back: a week has passed and the tan is still holding.',
+      },
+      {
+        name: 'Kamilė',
+        text: "I can't imagine a better specialist for a first time 🌸 she explained every step throughout the session and made sure I felt comfortable 😊 Thank you!",
+      },
+      {
+        name: 'Margarita',
+        text: 'On my second visit we adjusted the shade and it turned out even better than the first time. An excellent result, an excellent specialist',
+      },
+      {
+        name: 'Auksė',
+        text: 'I am endlessly happy with the treatment! This is not my first visit to Liza: she is very sincere, thorough and a true professional. It is always a pleasure to come back! 💗',
       },
     ],
     translationNote: 'Reviews from Treatwell, translated from Lithuanian.',
@@ -263,7 +272,6 @@ export const en: Translations = {
     menu: 'Menu',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    starRating: 'Rating: {rating} out of 5',
     cookieConsent: 'Cookie consent',
   },
 

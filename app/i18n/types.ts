@@ -1,6 +1,5 @@
 export interface Review {
   name: string;
-  rating: number;
   text: string;
 }
 
@@ -147,7 +146,6 @@ export interface Translations {
     menu: string;
     openMenu: string;
     closeMenu: string;
-    starRating: string;
     cookieConsent: string;
   };
   cookieConsent: {
