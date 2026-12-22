@@ -110,10 +110,8 @@ export const en: Translations = {
   booking: {
     title: 'Ready to Glow?',
     subtitle: 'Book your appointment now and enjoy the perfect tan!',
-    cta: 'Book via Treatwell',
     note: 'Quick and easy booking',
     dmNote: 'Have questions or want a mobile spray tan in Vilnius? Message us on Instagram (LT / EN / RU):',
-    directLinkNote: 'If the booking widget does not load, book directly here:',
   },
 
   // Footer

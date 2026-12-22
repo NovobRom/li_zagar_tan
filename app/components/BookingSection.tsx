@@ -1,15 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Sparkles, ExternalLink, MessageCircle } from 'lucide-react';
+import { Sparkles, Instagram } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { TREATWELL_RATING, TREATWELL_REVIEW_COUNT } from '@/app/config/reviews';
-import { INSTAGRAM_URL, TREATWELL_URL } from '@/app/config/site';
-import {
-  trackBookingWidgetView,
-  trackInstagramClick,
-  trackTreatwellClick,
-} from '@/app/lib/analytics';
+import { INSTAGRAM_URL } from '@/app/config/site';
+import { trackBookingWidgetView, trackInstagramClick } from '@/app/lib/analytics';
 import TreatwellWidget from './TreatwellWidget';
 
 export default function BookingSection() {
@@ -65,35 +61,22 @@ export default function BookingSection() {
           <TreatwellWidget />
         </div>
 
-        {/* Direct fallback & Instagram DM text option */}
-        <div className="mt-6 flex flex-col items-center gap-3 text-center">
-          <p className="text-ink text-xs sm:text-sm">
-            {t.booking.directLinkNote}
+        {/* Instagram is the only alternative here: bookings through the Treatwell page carry a commission, the widget does not */}
+        <div className="mt-8 flex flex-col items-center gap-4 text-center">
+          <p className="text-ink text-sm sm:text-base max-w-xl text-balance">
+            {t.booking.dmNote}
           </p>
           <a
-            href={TREATWELL_URL}
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackTreatwellClick('booking_direct_link')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-amber-700 font-semibold rounded-full text-sm shadow-md hover:bg-amber-50 transition-colors"
+            onClick={() => trackInstagramClick('booking_dm')}
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white text-amber-700 font-semibold rounded-full text-base sm:text-lg shadow-lg hover:bg-amber-50 active:scale-[0.98] transition-all"
+            aria-label={`Instagram: ${t.common.instagram}`}
           >
-            {t.booking.cta}
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <Instagram className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+            {t.common.instagram}
           </a>
-
-          <p className="mt-2 text-ink text-xs sm:text-sm max-w-xl">
-            {t.booking.dmNote}{' '}
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackInstagramClick('booking_dm')}
-              className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 text-ink hover:no-underline"
-            >
-              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              {t.common.instagram}
-            </a>
-          </p>
         </div>
 
         {/* Trust badges */}

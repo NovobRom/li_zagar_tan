@@ -81,10 +81,8 @@ export interface Translations {
   booking: {
     title: string;
     subtitle: string;
-    cta: string;
     note: string;
     dmNote: string;
-    directLinkNote: string;
   };
   faq: {
     title: string;
