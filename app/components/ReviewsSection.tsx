@@ -33,17 +33,21 @@ export default function ReviewsSection() {
                 ))}
               </div>
               <blockquote className="mt-4 text-lg text-ink leading-relaxed text-pretty">{review.text}</blockquote>
-              <figcaption className="mt-4 text-ink-soft">{review.name}</figcaption>
+              <figcaption className="mt-4 text-ink-soft">{review.name}, Treatwell</figcaption>
             </figure>
           ))}
         </div>
+
+        {t.reviews.translationNote && (
+          <p className="mt-8 text-sm text-ink-soft">{t.reviews.translationNote}</p>
+        )}
 
         <a
           href={TREATWELL_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackTreatwellClick('reviews')}
-          className="text-link mt-10 inline-flex items-center gap-2 py-1 text-lg"
+          className="text-link mt-6 inline-flex items-center gap-2 py-1 text-lg"
         >
           {t.reviews.viewAll}
           <ArrowRight className="w-5 h-5" aria-hidden="true" />

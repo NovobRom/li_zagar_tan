@@ -74,7 +74,10 @@ export interface Translations {
   reviews: {
     title: string;
     subtitle: string;
+    /** Real Treatwell reviews: Lithuanian word for word, other languages translated. */
     reviewsList: Review[];
+    /** Shown where the reviews are translations; empty in Lithuanian. */
+    translationNote: string;
     viewAll: string;
   };
   booking: {

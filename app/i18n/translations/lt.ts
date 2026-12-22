@@ -65,7 +65,7 @@ export const lt: Translations = {
       },
       contouring: {
         name: 'Kontūravimas',
-        description: 'Pabrėžia kūno reljefą ir vizualiai lieknina figūrą',
+        description: 'Pabrėžia kūno reljefą ir vizualiai lieknina figūrą. Atliekama tik kartu su viso kūno įdegiu.',
         price: 10,
         duration: '15 min',
       },
@@ -87,21 +87,22 @@ export const lt: Translations = {
     subtitle: '',
     reviewsList: [
       {
-        name: 'Greta M.',
+        name: 'Eglė',
         rating: 5,
-        text: 'Nuostabus rezultatas! Įdegis atrodo labai natūraliai, niekas nepatikėjo, kad tai purškiamas. Rekomenduoju!',
+        text: 'Labai maloni mergina. Viską paaiškino, davė atmintinę, kaip elgtis po procedūros. Rekomenduoju!',
       },
       {
-        name: 'Ieva K.',
+        name: 'Aistė',
         rating: 5,
-        text: 'Labai maloni aplinka ir profesionali paslauga. Įdegis laikėsi 9 dienas. Tikrai grįšiu!',
+        text: 'Labai patiko! Ir Liza super maloni ir įdegis gražus bei kokybiškai atliktas.',
       },
       {
-        name: 'Austėja R.',
+        name: 'Ugnė',
         rating: 5,
-        text: 'Idealus atspalvis mano odos tipui. Meistrė labai atidi ir paaiškina viską apie priežiūrą.',
+        text: 'Tvarkinga, labai malonus aptarnavimas rekomenduoju!',
       },
     ],
+    translationNote: '',
     viewAll: 'Visi atsiliepimai Treatwell',
   },
 
@@ -155,7 +156,7 @@ export const lt: Translations = {
     points: [
       {
         title: 'Natūrali sudėtis',
-        text: 'Pagrindinis komponentas — cukranendrių ekstraktas (DHA). Tai natūrali organinė medžiaga, oficialiai pripažinta saugia visame pasaulyje (FDA, SCCS).',
+        text: 'Pagrindinis komponentas — cukranendrių ekstraktas (DHA). Tai natūrali organinė medžiaga, saugi kūnui.',
       },
       {
         title: 'Paviršinis poveikis',
