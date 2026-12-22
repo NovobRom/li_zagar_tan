@@ -22,7 +22,6 @@ export const en: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ from {count} reviews',
     fullBody: 'Full body',
-    legsOnly: 'Legs only',
     minutes: 'min',
   },
 
@@ -58,11 +57,11 @@ export const en: Translations = {
         price: 40,
         duration: '20 min',
       },
-      legs: {
-        name: 'Legs Only Spray Tan',
+      halfBody: {
+        name: 'Half Body Spray Tan',
         description: 'Perfect for summer and special occasions',
         price: 20,
-        duration: '15 min',
+        duration: '10 min',
       },
       contouring: {
         name: 'Contouring',
@@ -74,7 +73,7 @@ export const en: Translations = {
         name: 'Bio Peeling',
         description: 'Prepares your skin for the perfect tan',
         price: 5,
-        duration: '5 min',
+        duration: '10 min',
       },
     },
     popular: 'Most Popular',
@@ -111,6 +110,7 @@ export const en: Translations = {
     title: 'Ready to Glow?',
     subtitle: 'Book your appointment now and enjoy the perfect tan!',
     note: 'Quick and easy booking',
+    openInNewTab: 'Calendar not loading? Book in a new tab',
     dmNote: 'Have questions or want a mobile spray tan in Vilnius? Message us on Instagram (LT / EN / RU):',
   },
 
@@ -175,6 +175,12 @@ export const en: Translations = {
   // Preparation Section
   preparation: {
     title: 'Preparation & Aftercare',
+    timeline: [
+      { when: '24 h before', what: 'Scrub and shave' },
+      { when: '20 min', what: 'The session' },
+      { when: '~8 h after', what: 'First shower' },
+      { when: 'After 7–10 days', what: 'The tan fades evenly and completely' },
+    ],
     beforeTitle: 'Preparation (24 hours before the procedure)',
     beforeItems: [
       'Thoroughly cleanse your skin with a scrub, peeling, or washcloth.',
@@ -209,7 +215,7 @@ export const en: Translations = {
       'I share not just the application technique, but my industry experience — what truly helps you grow into a confident professional.',
     closingNote:
       'If you want to get started, I would be happy to help you enter this field beautifully and professionally.',
-    cta: '📩 For detailed information and enrollment, visit my Instagram.',
+    cta: 'For detailed information and enrollment, visit my Instagram.',
   },
 
   // FAQ Section

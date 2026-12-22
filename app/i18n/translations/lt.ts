@@ -22,7 +22,6 @@ export const lt: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ iš {count} atsiliepimų',
     fullBody: 'Visas kūnas',
-    legsOnly: 'Tik kojos',
     minutes: 'min',
   },
 
@@ -53,16 +52,16 @@ export const lt: Translations = {
     subtitle: 'Skaidrūs įkainiai be paslėptų mokesčių',
     services: {
       fullBody: {
-        name: 'Purškiamas įdegis visam kūnui',
+        name: 'Purškiamas įdegis visas kūnas',
         description: 'Tolygus, natūralus įdegis visam kūnui',
         price: 40,
         duration: '20 min',
       },
-      legs: {
-        name: 'Purškiamas įdegis kojoms',
+      halfBody: {
+        name: 'Purškiamas įdegis pusė kūno',
         description: 'Idealus vasarai ir specialioms progoms',
         price: 20,
-        duration: '15 min',
+        duration: '10 min',
       },
       contouring: {
         name: 'Kontūravimas',
@@ -74,7 +73,7 @@ export const lt: Translations = {
         name: 'Biopilingas',
         description: 'Paruošia odą tobulam įdegiui',
         price: 5,
-        duration: '5 min',
+        duration: '10 min',
       },
     },
     popular: 'Populiariausias',
@@ -111,6 +110,7 @@ export const lt: Translations = {
     title: 'Pasiruošusi spinduliuoti?',
     subtitle: 'Užsisakyk vizitą dabar ir mėgaukis tobulu įdegiu!',
     note: 'Greitas ir paprastas rezervavimas',
+    openInNewTab: 'Kalendorius neatsidaro? Registruokitės naujame lange',
     dmNote: 'Turite klausimų arba domina iškvietimas į namus? Parašykite žinutę Instagram (LT / EN / RU):',
   },
 
@@ -175,6 +175,12 @@ export const lt: Translations = {
   // Preparation Section
   preparation: {
     title: 'Pasiruošimas ir priežiūra',
+    timeline: [
+      { when: '24 val. prieš', what: 'Šveitimas ir skutimasis' },
+      { when: '20 min', what: 'Procedūra' },
+      { when: 'Po ~8 val.', what: 'Pirmas dušas' },
+      { when: 'Po 7–10 dienų', what: 'Įdegis tolygiai ir visiškai nusiplauna' },
+    ],
     beforeTitle: 'Pasiruošimas (24 val. iki procedūros)',
     beforeItems: [
       'Kruopščiai nuvalykite odą šveitikliu, pilingu ar kempine.',
@@ -209,7 +215,7 @@ export const lt: Translations = {
       'Dalinuosi ne tik tepimo technika, bet ir savo darbo patirtimi industrijoje: tuo, kas tikrai padeda užaugti iki pasitikėjimo savimi lygio meistro.',
     closingNote:
       'Jei norite pradėti, mielai padėsiu jums gražiai ir kompetentingai įžengti į šią sritį.',
-    cta: '📩 Dėl išsamios informacijos ir registracijos apsilankykite mano Instagram.',
+    cta: 'Dėl išsamios informacijos ir registracijos apsilankykite mano Instagram.',
   },
 
   // FAQ Section

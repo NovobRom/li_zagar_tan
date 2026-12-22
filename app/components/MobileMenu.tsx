@@ -97,14 +97,14 @@ export default function MobileMenu({
             >
                 <div className="flex flex-col h-full">
                     {/* Menu Header */}
-                    <div className="flex items-center justify-between p-4 border-b">
-                        <span className="text-lg font-bold bg-gradient-to-r from-amber-700 via-brand-copper to-orange-700 bg-clip-text text-transparent">
+                    <div className="flex items-center justify-between p-4 border-b border-line">
+                        <span className="font-display text-xl text-ink">
                             {brandName}
                         </span>
                         <button
                             ref={closeButtonRef}
                             onClick={onClose}
-                            className="p-2 text-gray-600 hover:text-amber-700 transition-colors"
+                            className="p-2 text-ink-soft hover:text-bronze transition-colors"
                             aria-label={closeLabel}
                         >
                             <X className="w-6 h-6" aria-hidden="true" />
@@ -119,8 +119,8 @@ export default function MobileMenu({
                                 href={item.href}
                                 onClick={(e) => onNavClick(e, item.href)}
                                 className={`block px-6 py-3 font-medium transition-colors ${activeSection === item.href
-                                    ? 'bg-amber-50 text-amber-700'
-                                    : 'text-gray-700 hover:bg-amber-50 hover:text-amber-700'
+                                    ? 'bg-sand text-bronze'
+                                    : 'text-ink-soft hover:bg-sand hover:text-bronze'
                                     }`}
                             >
                                 {item.label}
@@ -129,11 +129,11 @@ export default function MobileMenu({
                     </nav>
 
                     {/* Menu Footer with CTA */}
-                    <div className="p-4 border-t">
+                    <div className="p-4 border-t border-line">
                         <a
                             href="#booking"
                             onClick={(e) => onNavClick(e, '#booking')}
-                            className="block w-full py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-ink font-semibold rounded-full text-center hover:from-amber-600 hover:to-orange-600 transition-all"
+                            className="btn-primary w-full"
                         >
                             {bookingLabel}
                         </a>

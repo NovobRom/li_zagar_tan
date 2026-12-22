@@ -1,10 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fill colour: buttons, badges, icons, stars. Too light to be text on a light background (1.65:1). */
+  /* Action colour: buttons and stars, text on dark surfaces. Too light to be text on a light background (1.65:1). */
   --color-brand-gold: #fbbf5d;
-  /* Middle of the gradient headings. Large text only (3.5:1 on cream); use amber-700 for small gold text. */
-  --color-brand-copper: #cc6600;
+  --color-brand-gold-deep: #f3ab38;
+  /* Links and small accents on white or sand. */
+  --color-bronze: #8a4416;
+  /* Light warm surface, alternates with white. */
+  --color-sand: #fbf4ea;
+  /* Hairlines on white and sand. */
+  --color-line: #e6d6c3;
+  /* Dark surfaces: gallery, booking, cookie banner. The footer is one step darker. */
+  --color-espresso: #2b1810;
+  --color-espresso-deep: #1d0f0a;
   /* Headings, and any text or icon placed on gold. */
   --color-ink: #171717;
   /* Paragraphs. */
@@ -12,6 +20,12 @@
 
   /* 1100px: the narrowest width where the full Russian and Lithuanian nav fits. */
   --breakpoint-nav: 68.75rem;
+}
+
+/* Inline: next/font sets --font-tenor on <body>, so it cannot be resolved at :root. */
+@theme inline {
+  /* Section headings and large figures. Single weight: never combine with font-bold. */
+  --font-display: var(--font-tenor), var(--font-geist-sans), sans-serif;
 }
 
 :root {
@@ -44,6 +58,70 @@ body {
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     color: var(--foreground);
+  }
+}
+
+::selection {
+  background: var(--color-brand-gold);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .section-title {
+    font-family: var(--font-tenor), var(--font-geist-sans), sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 9999px;
+    background: var(--color-brand-gold);
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 200ms, transform 200ms;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-gold-deep);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .text-link {
+    color: var(--color-bronze);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-thickness 200ms;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Skin tone over time: bare, sprayed, developed after the first shower, bare again after 7-10 days.
+     Both ends must be the same colour: by then the tan is gone. Runs down on phones, across from sm. */
+  .tan-band {
+    --tan-stops: #f4dcc6 0%, #f4dcc6 20%, #d79c69 32%, #c37f49 45%, #96521f 52%, #8f4c1c 58%, #b97a48 65%, #dcb28c 71%, #f4dcc6 78%, #f4dcc6 100%;
+    background: linear-gradient(to bottom, var(--tan-stops));
+  }
+
+  @media (width >= 40rem) {
+    .tan-band {
+      background: linear-gradient(to right, var(--tan-stops));
+    }
   }
 }
 

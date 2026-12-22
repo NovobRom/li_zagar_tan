@@ -122,7 +122,7 @@ export default function Header() {
         {t.a11y.skipToContent}
       </button>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md' : 'bg-white/90 backdrop-blur-md shadow-sm'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white border-b border-line' : 'bg-white border-b border-transparent'
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
@@ -132,7 +132,7 @@ export default function Header() {
               <a
                 href="#hero"
                 onClick={(e) => handleNavClick(e, '#hero')}
-                className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-700 via-brand-copper to-orange-700 bg-clip-text text-transparent"
+                className="font-display text-xl sm:text-2xl text-ink"
               >
                 {t.footer.brand}
               </a>
@@ -146,8 +146,8 @@ export default function Header() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={`whitespace-nowrap font-medium transition-colors text-[14px] xl:text-[15px] ${activeSection === item.href
-                    ? 'text-amber-700'
-                    : 'text-gray-600 hover:text-amber-700'
+                    ? 'text-bronze'
+                    : 'text-ink-soft hover:text-bronze'
                     }`}
                 >
                   {item.label}
@@ -156,7 +156,7 @@ export default function Header() {
               <a
                 href="#booking"
                 onClick={(e) => handleNavClick(e, '#booking')}
-                className="whitespace-nowrap px-4 py-1.5 xl:py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-ink font-semibold rounded-full text-[14px] xl:text-[15px] hover:from-amber-600 hover:to-orange-600 transition-all"
+                className="whitespace-nowrap px-4 py-1.5 xl:py-2 bg-brand-gold hover:bg-brand-gold-deep text-ink font-semibold rounded-full text-[14px] xl:text-[15px] transition-colors"
               >
                 {t.nav.booking}
               </a>
@@ -165,14 +165,14 @@ export default function Header() {
             {/* Right side: Language + Hamburger */}
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Language Switcher - Compact */}
-              <div className="flex gap-0.5 bg-gray-100 rounded-full p-0.5">
+              <div className="flex gap-0.5 bg-sand rounded-full p-0.5">
                 {languages.map((lang) => (
                   <button
                     key={lang.code}
                     onClick={() => setLanguage(lang.code as Language)}
                     className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-medium transition-all ${language === lang.code
-                      ? 'bg-gradient-to-r from-amber-500 via-brand-gold to-orange-500 text-ink shadow-md'
-                      : 'text-ink-soft hover:bg-gray-200'
+                      ? 'bg-espresso text-white'
+                      : 'text-ink-soft hover:bg-line'
                       }`}
                   >
                     {lang.name}
@@ -184,7 +184,7 @@ export default function Header() {
               <button
                 ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="nav:hidden p-2 text-gray-600 hover:text-amber-700 transition-colors"
+                className="nav:hidden p-2 text-ink-soft hover:text-bronze transition-colors"
                 aria-label={isMenuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"

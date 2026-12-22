@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { trackFaqOpen } from '@/app/lib/analytics';
 
@@ -18,34 +18,21 @@ export default function FaqSection() {
   };
 
   return (
-    <section
-      id="faq"
-      className="py-12 sm:py-20 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 mb-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl shadow-lg">
-            <HelpCircle className="w-6 h-6 sm:w-7 sm:h-7 text-ink" aria-hidden="true" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-            {t.faq.title}
-          </h2>
-          <p className="text-base sm:text-lg text-ink-soft max-w-2xl mx-auto">
-            {t.faq.subtitle}
-          </p>
+    <section id="faq" className="py-14 sm:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 className="section-title text-ink">{t.faq.title}</h2>
+          <p className="mt-4 text-lg text-ink-soft text-pretty">{t.faq.subtitle}</p>
         </div>
 
-        <div className="space-y-3 sm:space-y-4">
+        <div className="lg:col-span-8 border-b border-line">
           {t.faq.items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
             const buttonId = `faq-button-${index}`;
 
             return (
-              <div
-                key={item.question}
-                className="bg-white rounded-2xl border border-amber-100 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
-              >
+              <div key={item.question} className="border-t border-line">
                 <h3>
                   <button
                     id={buttonId}
@@ -53,11 +40,11 @@ export default function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(index, item.question)}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left font-semibold text-gray-900 text-base sm:text-lg rounded-2xl focus-visible:-outline-offset-2"
+                    className="w-full flex items-center justify-between gap-6 py-5 text-left font-medium text-ink text-lg hover:text-bronze transition-colors"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-amber-600 flex-shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-bronze shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -69,7 +56,7 @@ export default function FaqSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="px-5 pb-4 sm:px-6 sm:pb-5 text-ink-soft text-sm sm:text-base leading-relaxed border-t border-amber-50 pt-3"
+                  className="pb-6 pr-11 text-ink-soft leading-relaxed max-w-[70ch] text-pretty"
                 >
                   {item.answer}
                 </div>

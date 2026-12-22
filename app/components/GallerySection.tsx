@@ -1,5 +1,6 @@
 'use client';
 
+import { Instagram } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { INSTAGRAM_URL } from '@/app/config/site';
 import { trackInstagramClick } from '@/app/lib/analytics';
@@ -11,60 +12,47 @@ export default function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
   const { language, t } = useLanguage();
 
   return (
-    <section id="gallery" className="py-12 sm:py-20 bg-white">
+    <section id="gallery" className="py-14 sm:py-24 bg-espresso [--focus-ring:var(--color-brand-gold)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-            {t.gallery.title}
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            {t.gallery.subtitle}
-          </p>
-        </div>
-
-        {/* Gallery Grid */}
-        {photos.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
-            {photos.map((photo, index) => (
-              <div
-                key={photo.id}
-                className="group relative aspect-square bg-gradient-to-br from-amber-100 to-orange-200 rounded-xl sm:rounded-2xl overflow-hidden shadow-md active:scale-[0.98] transition-all duration-200"
-              >
-                <Image
-                  src={photo.url}
-                  alt={photo.alt[language] ?? `${t.gallery.imageAlt} ${index + 1}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  placeholder="blur"
-                  blurDataURL={blurDataURL(400, 400)}
-                />
-              </div>
-            ))}
+        <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-10">
+          <div>
+            <h2 className="section-title text-white max-w-[18ch]">{t.gallery.title}</h2>
+            {t.gallery.subtitle && <p className="mt-3 text-lg text-white/80">{t.gallery.subtitle}</p>}
           </div>
-        ) : (
-          <div className="text-center py-12 bg-gray-50 rounded-2xl border border-gray-100">
-            <p className="text-gray-500">{t.gallery.empty}</p>
-          </div>
-        )}
-
-        {/* Instagram CTA */}
-        <div className="text-center mt-8 sm:mt-12">
           <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInstagramClick('gallery')}
-            className="inline-flex items-center gap-2 text-amber-700 font-medium text-sm sm:text-base hover:text-amber-800 transition-colors"
+            className="inline-flex items-center gap-2 py-1 text-brand-gold font-medium underline underline-offset-4 decoration-1 hover:decoration-2"
             aria-label={`Instagram: ${t.common.instagram}`}
           >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
+            <Instagram className="w-5 h-5" aria-hidden="true" />
             {t.common.instagram}
           </a>
         </div>
+
+        {photos.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+            {photos.map((photo, index) => (
+              <div key={photo.id} className="group relative aspect-[3/4] bg-espresso-deep rounded-lg overflow-hidden">
+                <Image
+                  src={photo.url}
+                  alt={photo.alt[language] ?? `${t.gallery.imageAlt} ${index + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 767px) 50vw, (max-width: 1280px) 25vw, 300px"
+                  placeholder="blur"
+                  blurDataURL={blurDataURL(300, 400)}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-lg text-white/80">
+            {t.gallery.empty}
+          </p>
+        )}
       </div>
     </section>
   );

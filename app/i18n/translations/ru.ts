@@ -22,7 +22,6 @@ export const ru: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ из {count} отзывов',
     fullBody: 'Всё тело',
-    legsOnly: 'Только ноги',
     minutes: 'мин',
   },
 
@@ -53,16 +52,16 @@ export const ru: Translations = {
     subtitle: 'Прозрачные цены без скрытых платежей',
     services: {
       fullBody: {
-        name: 'Загар (всё тело)',
+        name: 'Моментальный загар всё тело',
         description: 'Равномерный, натуральный загар на всё тело',
         price: 40,
         duration: '20 мин',
       },
-      legs: {
-        name: 'Загар (ноги)',
+      halfBody: {
+        name: 'Моментальный загар половина тела',
         description: 'Идеально для лета и особых случаев',
         price: 20,
-        duration: '15 мин',
+        duration: '10 мин',
       },
       contouring: {
         name: 'Контуринг',
@@ -74,7 +73,7 @@ export const ru: Translations = {
         name: 'Биопилинг',
         description: 'Подготовит кожу к идеальному загару',
         price: 5,
-        duration: '5 мин',
+        duration: '10 мин',
       },
     },
     popular: 'Популярное',
@@ -111,6 +110,7 @@ export const ru: Translations = {
     title: 'Готова сиять?',
     subtitle: 'Запишись сейчас и наслаждайся идеальным загаром!',
     note: 'Быстрое и удобное бронирование',
+    openInNewTab: 'Календарь не открылся? Записаться в новой вкладке',
     dmNote: 'Есть вопросы или нужен выезд на дом? Напишите нам в Instagram (LT / EN / RU):',
   },
 
@@ -175,6 +175,12 @@ export const ru: Translations = {
   // Preparation Section
   preparation: {
     title: 'Подготовка и Уход',
+    timeline: [
+      { when: 'За 24 часа', what: 'Скраб и бритьё' },
+      { when: '20 минут', what: 'Процедура' },
+      { when: 'Через ~8 часов', what: 'Первый душ' },
+      { when: 'Через 7–10 дней', what: 'Загар сходит равномерно и полностью' },
+    ],
     beforeTitle: 'Подготовка (за 24 часа до процедуры)',
     beforeItems: [
       'Тщательно очистите кожу скрабом, пилингом или мочалкой.',
@@ -209,7 +215,7 @@ export const ru: Translations = {
       'Я делюсь не только техникой нанесения, но и своим опытом работы в индустрии: тем, что действительно помогает вырасти до уровня уверенного мастера.',
     closingNote:
       'Если вы хотите начать, буду рада помочь вам войти в эту сферу красиво и грамотно.',
-    cta: '📩 Для подробной информации и записи переходите в мой Instagram.',
+    cta: 'Для подробной информации и записи переходите в мой Instagram.',
   },
 
   // FAQ Section

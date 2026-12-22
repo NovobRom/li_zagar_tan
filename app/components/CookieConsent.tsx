@@ -66,28 +66,28 @@ export default function CookieConsent() {
             role="dialog"
             aria-label={t.a11y.cookieConsent}
         >
-            <div className="bg-gray-900/95 backdrop-blur-sm border-t border-gray-700/50">
+            <div className="bg-espresso border-t border-white/15">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <p className="text-gray-300 text-sm text-center sm:text-left">
-                            🍪 {t.cookieConsent.message}
+                        <p className="text-white/85 text-sm text-center sm:text-left">
+                            {t.cookieConsent.message}
                         </p>
                         <div className="flex items-center gap-3 flex-shrink-0">
                             <button
                                 onClick={() => handleChoice(decline)}
-                                className="px-4 py-2 text-sm text-gray-400 hover:text-white border border-gray-600 hover:border-gray-400 rounded-lg transition-colors"
+                                className="px-4 py-2 text-sm text-white/80 hover:text-white border border-white/40 hover:border-white/70 rounded-full transition-colors"
                             >
                                 {t.cookieConsent.decline}
                             </button>
                             <button
                                 onClick={() => handleChoice(accept)}
-                                className="px-4 py-2 text-sm text-gray-900 font-medium bg-brand-gold hover:bg-amber-400 rounded-lg transition-colors"
+                                className="px-4 py-2 text-sm text-ink font-medium bg-brand-gold hover:bg-brand-gold-deep rounded-full transition-colors"
                             >
                                 {t.cookieConsent.accept}
                             </button>
                         </div>
                     </div>
-                    <div className="mt-2 text-xs md:text-center text-gray-400">
+                    <div className="mt-2 text-xs md:text-center text-white/70">
                         <a href="/privacy" className="hover:text-white transition-colors underline underline-offset-2">
                             {t.cookieConsent.privacyLink}
                         </a>

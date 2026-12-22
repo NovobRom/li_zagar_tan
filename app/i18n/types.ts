@@ -40,7 +40,6 @@ export interface Translations {
     instagram: string;
     rating: string;
     fullBody: string;
-    legsOnly: string;
     minutes: string;
   };
   hero: {
@@ -65,7 +64,7 @@ export interface Translations {
     subtitle: string;
     services: {
       fullBody: ServiceTranslation;
-      legs: ServiceTranslation;
+      halfBody: ServiceTranslation;
       contouring: ServiceTranslation;
       bioPeeling: ServiceTranslation;
     };
@@ -82,6 +81,7 @@ export interface Translations {
     title: string;
     subtitle: string;
     note: string;
+    openInNewTab: string;
     dmNote: string;
   };
   faq: {
@@ -123,6 +123,7 @@ export interface Translations {
   };
   preparation: {
     title: string;
+    timeline: { when: string; what: string }[];
     beforeTitle: string;
     beforeItems: string[];
     afterTitle: string;
