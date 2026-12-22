@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { TREATWELL_WIDGET_URL } from '@/app/config/site';
 
 const WIDGET_SCRIPT_URL =
   'https://book.treatwell.lt/common/venue-menu/javascript/widget-button.js?v1';
@@ -90,7 +91,7 @@ export default function TreatwellWidget({ className = '' }: TreatwellWidgetProps
       <div
         ref={containerRef}
         id="wahanda-online-booking-widget-iframe"
-        data-widget-url="https://book.treatwell.lt/salonas/472902/meniu/"
+        data-widget-url={TREATWELL_WIDGET_URL}
         className="w-full max-w-full min-w-0 bg-white rounded-2xl overflow-hidden"
         style={{ minHeight: '600px' }}
       />

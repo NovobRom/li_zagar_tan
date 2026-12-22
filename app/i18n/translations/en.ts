@@ -111,6 +111,7 @@ export const en: Translations = {
     title: 'Ready to Glow?',
     subtitle: 'Book your appointment now and enjoy the perfect tan!',
     note: 'Quick and easy booking',
+    openInNewTab: 'Calendar not loading? Book in a new tab',
     dmNote: 'Have questions or want a mobile spray tan in Vilnius? Message us on Instagram (LT / EN / RU):',
   },
 

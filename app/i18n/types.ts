@@ -82,6 +82,7 @@ export interface Translations {
     title: string;
     subtitle: string;
     note: string;
+    openInNewTab: string;
     dmNote: string;
   };
   faq: {

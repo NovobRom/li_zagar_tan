@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Instagram } from 'lucide-react';
+import { ExternalLink, Instagram } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
-import { INSTAGRAM_URL } from '@/app/config/site';
-import { trackBookingWidgetView, trackInstagramClick } from '@/app/lib/analytics';
+import { INSTAGRAM_URL, TREATWELL_BOOKING_URL } from '@/app/config/site';
+import { trackBookingWidgetView, trackInstagramClick, trackTreatwellClick } from '@/app/lib/analytics';
 import TreatwellWidget from './TreatwellWidget';
 
 export default function BookingSection() {
@@ -50,7 +50,20 @@ export default function BookingSection() {
           <TreatwellWidget />
         </div>
 
-        {/* Instagram is the only alternative here: bookings through the Treatwell page carry a commission, the widget does not */}
+        {/* Fallback when the calendar is blocked or slow. Never link the public Treatwell page here: its bookings carry a commission */}
+        <p className="mt-5 text-center">
+          <a
+            href={TREATWELL_BOOKING_URL}
+            target="_blank"
+            rel="noopener"
+            onClick={() => trackTreatwellClick('booking_fallback')}
+            className="inline-flex items-center gap-2 py-1 text-brand-gold font-medium underline underline-offset-4 decoration-1 hover:decoration-2"
+          >
+            {t.booking.openInNewTab}
+            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </a>
+        </p>
+
         <div className="mt-8 sm:mt-10 flex flex-col items-center gap-5 text-center">
           <p className="text-white/80 max-w-xl text-balance">{t.booking.dmNote}</p>
           <a

@@ -111,6 +111,7 @@ export const lt: Translations = {
     title: 'Pasiruošusi spinduliuoti?',
     subtitle: 'Užsisakyk vizitą dabar ir mėgaukis tobulu įdegiu!',
     note: 'Greitas ir paprastas rezervavimas',
+    openInNewTab: 'Kalendorius neatsidaro? Registruokitės naujame lange',
     dmNote: 'Turite klausimų arba domina iškvietimas į namus? Parašykite žinutę Instagram (LT / EN / RU):',
   },
 
