@@ -12,7 +12,7 @@ export default function PreparationSection() {
                 {/* Section Header */}
                 <div className="text-center mb-8 sm:mb-12">
                     <div className="inline-flex items-center justify-center w-14 h-14 mb-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl shadow-lg">
-                        <ClipboardList className="w-7 h-7 text-white" />
+                        <ClipboardList className="w-7 h-7 text-ink" aria-hidden="true" />
                     </div>
                     <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
                         {t.preparation.title}
@@ -32,10 +32,10 @@ export default function PreparationSection() {
                         <ul className="space-y-3">
                             {t.preparation.beforeItems.map((item, index) => (
                                 <li key={index} className="flex items-start gap-3">
-                                    <span className="flex-shrink-0 w-6 h-6 bg-amber-200 text-amber-700 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
+                                    <span className="flex-shrink-0 w-6 h-6 bg-amber-200 text-amber-800 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
                                         {index + 1}
                                     </span>
-                                    <span className="text-[#333333] text-sm sm:text-base leading-relaxed">
+                                    <span className="text-ink-soft text-sm sm:text-base leading-relaxed">
                                         {item}
                                     </span>
                                 </li>
@@ -54,10 +54,10 @@ export default function PreparationSection() {
                         <ul className="space-y-3">
                             {t.preparation.afterItems.map((item, index) => (
                                 <li key={index} className="flex items-start gap-3">
-                                    <span className="flex-shrink-0 w-6 h-6 bg-amber-200 text-amber-700 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
+                                    <span className="flex-shrink-0 w-6 h-6 bg-amber-200 text-amber-800 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
                                         {index + 1}
                                     </span>
-                                    <span className="text-[#333333] text-sm sm:text-base leading-relaxed">
+                                    <span className="text-ink-soft text-sm sm:text-base leading-relaxed">
                                         {item}
                                     </span>
                                 </li>

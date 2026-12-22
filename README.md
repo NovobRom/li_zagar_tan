@@ -100,10 +100,13 @@ Header → Hero → About → Gallery (Supabase) → Safety → Preparation → 
 
 | Color | HEX | Usage |
 | --- | --- | --- |
-| Premium Gold | `#fbbf5d` | Accents, CTAs, focus states |
-| Black | `#0a0a0a` | Header, dark background |
-| Foreground | `#171717` | Headings |
-| Body text | `#333333` | Paragraphs |
+| Gold (`brand-gold`) | `#fbbf5d` | Fills only: buttons, badges, icons, stars |
+| Copper (`brand-copper`) | `#cc6600` | Middle of the gradient headings, large text only |
+| Amber 700 (`amber-700`) | `#bb4d00` | Gold-toned text and links on light backgrounds |
+| Ink (`ink`) | `#171717` | Headings, focus ring, **all text and icons on gold** |
+| Soft ink (`ink-soft`) | `#333333` | Paragraphs |
+
+Tokens live in the `@theme` block of `app/globals.css`. Never put white text on gold: it reaches only 1.65:1 contrast, WCAG AA needs 4.5:1.
 
 ---
 

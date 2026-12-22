@@ -252,6 +252,16 @@ export const lt: Translations = {
     ],
   },
 
+  // Screen-reader labels
+  a11y: {
+    skipToContent: 'Pereiti prie turinio',
+    menu: 'Meniu',
+    openMenu: 'Atidaryti meniu',
+    closeMenu: 'Uždaryti meniu',
+    starRating: 'Įvertinimas: {rating} iš 5',
+    cookieConsent: 'Slapukų sutikimas',
+  },
+
   // Cookie Consent
   cookieConsent: {
     message: 'Šioje svetainėje naudojami slapukai, kad galėtume analizuoti lankymąsi ir pagerinti jūsų patirtį.',

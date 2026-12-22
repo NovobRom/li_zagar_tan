@@ -62,9 +62,9 @@ export default function CookieConsent() {
 
     return (
         <div
-            className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up"
+            className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up [--focus-ring:var(--color-brand-gold)]"
             role="dialog"
-            aria-label="Cookie consent"
+            aria-label={t.a11y.cookieConsent}
         >
             <div className="bg-gray-900/95 backdrop-blur-sm border-t border-gray-700/50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -81,7 +81,7 @@ export default function CookieConsent() {
                             </button>
                             <button
                                 onClick={() => handleChoice(accept)}
-                                className="px-4 py-2 text-sm text-gray-900 font-medium bg-[#fbbf5d] hover:bg-amber-400 rounded-lg transition-colors"
+                                className="px-4 py-2 text-sm text-gray-900 font-medium bg-brand-gold hover:bg-amber-400 rounded-lg transition-colors"
                             >
                                 {t.cookieConsent.accept}
                             </button>

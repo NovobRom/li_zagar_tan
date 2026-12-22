@@ -139,6 +139,15 @@ export interface Translations {
     closingNote: string;
     cta: string;
   };
+  /** Labels read by screen readers; not visible on the page. */
+  a11y: {
+    skipToContent: string;
+    menu: string;
+    openMenu: string;
+    closeMenu: string;
+    starRating: string;
+    cookieConsent: string;
+  };
   cookieConsent: {
     message: string;
     accept: string;

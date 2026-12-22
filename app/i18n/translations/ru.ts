@@ -252,6 +252,16 @@ export const ru: Translations = {
     ],
   },
 
+  // Screen-reader labels
+  a11y: {
+    skipToContent: 'Перейти к содержимому',
+    menu: 'Меню',
+    openMenu: 'Открыть меню',
+    closeMenu: 'Закрыть меню',
+    starRating: 'Оценка: {rating} из 5',
+    cookieConsent: 'Согласие на использование cookie',
+  },
+
   // Cookie Consent
   cookieConsent: {
     message: 'Этот сайт использует файлы cookie для анализа посещаемости и улучшения вашего опыта.',

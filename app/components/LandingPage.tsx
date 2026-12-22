@@ -25,7 +25,7 @@ export default async function LandingPage({ lang }: LandingPageProps) {
     <>
       <StructuredData lang={lang} />
       <Header />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <HeroSection heroImageUrl={heroImageUrl} />
         <AboutSection profilePhotoUrl={profilePhotoUrl} />
         <GallerySection photos={photos} />

@@ -25,12 +25,12 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-12">
           <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 mb-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl shadow-lg">
-            <HelpCircle className="w-6 h-6 sm:w-7 sm:h-7 text-white" aria-hidden="true" />
+            <HelpCircle className="w-6 h-6 sm:w-7 sm:h-7 text-ink" aria-hidden="true" />
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
             {t.faq.title}
           </h2>
-          <p className="text-base sm:text-lg text-[#333333] max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-ink-soft max-w-2xl mx-auto">
             {t.faq.subtitle}
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(index, item.question)}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left font-semibold text-gray-900 text-base sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left font-semibold text-gray-900 text-base sm:text-lg rounded-2xl focus-visible:-outline-offset-2"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
@@ -69,7 +69,7 @@ export default function FaqSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="px-5 pb-4 sm:px-6 sm:pb-5 text-[#333333] text-sm sm:text-base leading-relaxed border-t border-amber-50 pt-3"
+                  className="px-5 pb-4 sm:px-6 sm:pb-5 text-ink-soft text-sm sm:text-base leading-relaxed border-t border-amber-50 pt-3"
                 >
                   {item.answer}
                 </div>

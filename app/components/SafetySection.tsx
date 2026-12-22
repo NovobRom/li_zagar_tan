@@ -14,12 +14,12 @@ export default function SafetySection() {
                 {/* Section Header */}
                 <div className="text-center mb-8 sm:mb-12">
                     <div className="inline-flex items-center justify-center w-14 h-14 mb-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl shadow-lg">
-                        <Shield className="w-7 h-7 text-white" />
+                        <Shield className="w-7 h-7 text-ink" aria-hidden="true" />
                     </div>
                     <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
                         {t.safety.title}
                     </h2>
-                    <p className="text-base sm:text-lg text-[#333333] max-w-3xl mx-auto leading-relaxed">
+                    <p className="text-base sm:text-lg text-ink-soft max-w-3xl mx-auto leading-relaxed">
                         {t.safety.intro}
                     </p>
                 </div>
@@ -41,7 +41,7 @@ export default function SafetySection() {
                                         <h3 className="font-semibold text-gray-900 mb-1.5">
                                             {point.title}
                                         </h3>
-                                        <p className="text-[#333333] text-sm sm:text-base leading-relaxed">
+                                        <p className="text-ink-soft text-sm sm:text-base leading-relaxed">
                                             {point.text}
                                         </p>
                                     </div>

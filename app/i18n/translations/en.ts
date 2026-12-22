@@ -252,6 +252,16 @@ export const en: Translations = {
     ],
   },
 
+  // Screen-reader labels
+  a11y: {
+    skipToContent: 'Skip to main content',
+    menu: 'Menu',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    starRating: 'Rating: {rating} out of 5',
+    cookieConsent: 'Cookie consent',
+  },
+
   // Cookie Consent
   cookieConsent: {
     message: 'This website uses cookies to analyze traffic and improve your experience.',
