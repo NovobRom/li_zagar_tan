@@ -1,6 +1,7 @@
 'use client';
 
 import { useLanguage } from '@/app/context/LanguageContext';
+import { keepRanges } from '@/app/lib/format';
 
 export default function PreparationSection() {
   const { t } = useLanguage();
@@ -21,7 +22,7 @@ export default function PreparationSection() {
           <ol className="flex-1 grid sm:grid-cols-4 gap-y-7 sm:gap-x-6 py-2 sm:py-0">
             {t.preparation.timeline.map((step) => (
               <li key={step.when}>
-                <p className="font-display text-2xl lg:text-3xl text-ink">{step.when}</p>
+                <p className="font-display text-2xl lg:text-3xl text-ink">{keepRanges(step.when)}</p>
                 <p className="mt-1 text-ink-soft text-pretty">{step.what}</p>
               </li>
             ))}

@@ -180,7 +180,7 @@ export const en: Translations = {
       { when: '24 h before', what: 'Scrub and shave' },
       { when: '20 min', what: 'The session' },
       { when: '~8 h after', what: 'First shower' },
-      { when: '7–10 days', what: 'The tan lasts and fades evenly' },
+      { when: 'After 7–10 days', what: 'The tan fades evenly and completely' },
     ],
     beforeTitle: 'Preparation (24 hours before the procedure)',
     beforeItems: [

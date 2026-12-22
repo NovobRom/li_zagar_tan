@@ -180,7 +180,7 @@ export const lt: Translations = {
       { when: '24 val. prieš', what: 'Šveitimas ir skutimasis' },
       { when: '20 min', what: 'Procedūra' },
       { when: 'Po ~8 val.', what: 'Pirmas dušas' },
-      { when: '7–10 dienų', what: 'Įdegis laikosi ir nusiplauna tolygiai' },
+      { when: 'Po 7–10 dienų', what: 'Įdegis tolygiai ir visiškai nusiplauna' },
     ],
     beforeTitle: 'Pasiruošimas (24 val. iki procedūros)',
     beforeItems: [

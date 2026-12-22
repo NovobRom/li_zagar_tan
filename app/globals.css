@@ -111,9 +111,10 @@ body {
     text-decoration-thickness: 2px;
   }
 
-  /* Skin tone over time: bare, sprayed, developed after the first shower, fading. Runs down on phones, across from sm. */
+  /* Skin tone over time: bare, sprayed, developed after the first shower, bare again after 7-10 days.
+     Both ends must be the same colour: by then the tan is gone. Runs down on phones, across from sm. */
   .tan-band {
-    --tan-stops: #f4dcc6 0%, #f0d2b6 22%, #d79c69 32%, #c37f49 48%, #96521f 60%, #8f4c1c 76%, #b97a48 90%, #dcb28c 100%;
+    --tan-stops: #f4dcc6 0%, #f4dcc6 20%, #d79c69 32%, #c37f49 45%, #96521f 52%, #8f4c1c 58%, #b97a48 65%, #dcb28c 71%, #f4dcc6 78%, #f4dcc6 100%;
     background: linear-gradient(to bottom, var(--tan-stops));
   }
 
