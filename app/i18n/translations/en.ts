@@ -22,7 +22,6 @@ export const en: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ from {count} reviews',
     fullBody: 'Full body',
-    legsOnly: 'Legs only',
     minutes: 'min',
   },
 
@@ -58,11 +57,11 @@ export const en: Translations = {
         price: 40,
         duration: '20 min',
       },
-      legs: {
-        name: 'Legs Only Spray Tan',
+      halfBody: {
+        name: 'Half Body Spray Tan',
         description: 'Perfect for summer and special occasions',
         price: 20,
-        duration: '15 min',
+        duration: '10 min',
       },
       contouring: {
         name: 'Contouring',
@@ -74,7 +73,7 @@ export const en: Translations = {
         name: 'Bio Peeling',
         description: 'Prepares your skin for the perfect tan',
         price: 5,
-        duration: '5 min',
+        duration: '10 min',
       },
     },
     popular: 'Most Popular',

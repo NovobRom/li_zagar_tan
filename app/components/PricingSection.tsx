@@ -14,7 +14,7 @@ export default function PricingSection() {
       popular: true,
     },
     {
-      ...t.pricing.services.legs,
+      ...t.pricing.services.halfBody,
       popular: false,
     },
     {

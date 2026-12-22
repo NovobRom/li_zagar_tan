@@ -22,7 +22,6 @@ export const ru: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ из {count} отзывов',
     fullBody: 'Всё тело',
-    legsOnly: 'Только ноги',
     minutes: 'мин',
   },
 
@@ -53,16 +52,16 @@ export const ru: Translations = {
     subtitle: 'Прозрачные цены без скрытых платежей',
     services: {
       fullBody: {
-        name: 'Загар (всё тело)',
+        name: 'Моментальный загар всё тело',
         description: 'Равномерный, натуральный загар на всё тело',
         price: 40,
         duration: '20 мин',
       },
-      legs: {
-        name: 'Загар (ноги)',
+      halfBody: {
+        name: 'Моментальный загар половина тела',
         description: 'Идеально для лета и особых случаев',
         price: 20,
-        duration: '15 мин',
+        duration: '10 мин',
       },
       contouring: {
         name: 'Контуринг',
@@ -74,7 +73,7 @@ export const ru: Translations = {
         name: 'Биопилинг',
         description: 'Подготовит кожу к идеальному загару',
         price: 5,
-        duration: '5 мин',
+        duration: '10 мин',
       },
     },
     popular: 'Популярное',

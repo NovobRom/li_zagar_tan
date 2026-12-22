@@ -18,7 +18,7 @@ export default function StructuredData({ lang = 'lt' }: StructuredDataProps) {
 
   const services = [
     t.pricing.services.fullBody,
-    t.pricing.services.legs,
+    t.pricing.services.halfBody,
     t.pricing.services.contouring,
     t.pricing.services.bioPeeling,
   ];

@@ -22,7 +22,6 @@ export const lt: Translations = {
     instagram: '@li_zagar_tan',
     rating: '{rating} ★ iš {count} atsiliepimų',
     fullBody: 'Visas kūnas',
-    legsOnly: 'Tik kojos',
     minutes: 'min',
   },
 
@@ -53,16 +52,16 @@ export const lt: Translations = {
     subtitle: 'Skaidrūs įkainiai be paslėptų mokesčių',
     services: {
       fullBody: {
-        name: 'Purškiamas įdegis visam kūnui',
+        name: 'Purškiamas įdegis visas kūnas',
         description: 'Tolygus, natūralus įdegis visam kūnui',
         price: 40,
         duration: '20 min',
       },
-      legs: {
-        name: 'Purškiamas įdegis kojoms',
+      halfBody: {
+        name: 'Purškiamas įdegis pusė kūno',
         description: 'Idealus vasarai ir specialioms progoms',
         price: 20,
-        duration: '15 min',
+        duration: '10 min',
       },
       contouring: {
         name: 'Kontūravimas',
@@ -74,7 +73,7 @@ export const lt: Translations = {
         name: 'Biopilingas',
         description: 'Paruošia odą tobulam įdegiui',
         price: 5,
-        duration: '5 min',
+        duration: '10 min',
       },
     },
     popular: 'Populiariausias',
