@@ -1,10 +1,13 @@
 'use client';
 
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
 import { TREATWELL_URL } from '@/app/config/site';
 import { trackTreatwellClick } from '@/app/lib/analytics';
+
+/** Phones show only the first reviews: six in one column push the FAQ and booking too far down. */
+const PHONE_REVIEWS = 3;
 
 export default function ReviewsSection() {
   const { t } = useLanguage();
@@ -20,19 +23,13 @@ export default function ReviewsSection() {
           <p className="text-lg font-medium text-ink">{formatRating(t.common.rating)}</p>
         </div>
 
-        <div className="mt-8 sm:mt-12 grid md:grid-cols-3 gap-8 lg:gap-12">
-          {t.reviews.reviewsList.map((review) => (
-            <figure key={review.name} className="border-t border-line pt-5 flex flex-col">
-              <div
-                className="flex gap-0.5"
-                role="img"
-                aria-label={t.a11y.starRating.replace('{rating}', String(review.rating))}
-              >
-                {[...Array(review.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-brand-gold-deep text-brand-gold-deep" aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="mt-4 text-lg text-ink leading-relaxed text-pretty">{review.text}</blockquote>
+        <div className="mt-8 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-12 gap-y-9 sm:gap-y-12">
+          {t.reviews.reviewsList.map((review, index) => (
+            <figure
+              key={review.name}
+              className={`border-t border-line pt-5 flex flex-col ${index >= PHONE_REVIEWS ? 'max-sm:hidden' : ''}`}
+            >
+              <blockquote className="text-lg text-ink leading-relaxed text-pretty">{review.text}</blockquote>
               <figcaption className="mt-4 text-ink-soft">{review.name}, Treatwell</figcaption>
             </figure>
           ))}
