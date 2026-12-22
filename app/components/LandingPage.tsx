@@ -12,14 +12,14 @@ import BookingSection from './BookingSection';
 import Footer from './Footer';
 import StructuredData from './StructuredData';
 import { Language } from '@/app/i18n';
-import { getSafeHeroImage } from '@/app/lib/seo';
+import { getLandingData } from '@/app/lib/landing-data';
 
 interface LandingPageProps {
   lang: Language;
 }
 
 export default async function LandingPage({ lang }: LandingPageProps) {
-  const heroImageUrl = await getSafeHeroImage();
+  const { heroImageUrl, profilePhotoUrl, photos } = await getLandingData(lang);
 
   return (
     <>
@@ -27,8 +27,8 @@ export default async function LandingPage({ lang }: LandingPageProps) {
       <Header />
       <main id="main-content">
         <HeroSection heroImageUrl={heroImageUrl} />
-        <AboutSection />
-        <GallerySection />
+        <AboutSection profilePhotoUrl={profilePhotoUrl} />
+        <GallerySection photos={photos} />
         <SafetySection />
         <PreparationSection />
         <TrainingSection />

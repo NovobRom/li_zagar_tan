@@ -43,7 +43,7 @@ export const lt: Translations = {
     title: 'Rezultatai, kurie kalba patys už save',
     subtitle: '',
     beforeAfter: 'Prieš / Po',
-    loading: 'Nuotraukos kraunamos...',
+    empty: 'Daugiau rezultatų rasite „Instagram“ paskyroje:',
     imageAlt: 'Purškiamas įdegis Vilniuje — rezultatas',
   },
 
@@ -141,7 +141,7 @@ export const lt: Translations = {
     clients: 'Patenkinti klientai',
     clientsCount: '500+',
     certifications: 'Sertifikatai',
-    certificationsCount: 'Profesionalūs',
+    certificationsCount: 'Prof.',
     qualities: {
       professional: 'Profesionalumas',
       individual: 'Individualus požiūris',

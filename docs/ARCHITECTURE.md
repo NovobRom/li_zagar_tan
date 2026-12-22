@@ -24,8 +24,7 @@ flowchart LR
     TW[Treatwell widget/booking]
     B --> P
     B --> A
-    P -- "getHeroImage()" --> PG
-    P -.->|"gallery photos fetched client-side (see review 2.1)"| PG
+    P -- "getLandingData(): hero, profile, gallery" --> PG
     A -- server actions --> PG
     A -- upload/delete --> ST
     A -- login/guards --> AU
@@ -34,14 +33,15 @@ flowchart LR
 
 ## Page composition
 
-`app/page.tsx` is an async Server Component; every section it renders is a Client Component because they all call `useLanguage()`. The Graphify knowledge graph confirms this is the codebase's tightest coupling: **`useLanguage()` is the most-connected node (27 edges), ahead of `createClient()` (23)** — see the interactive map in [`graphify-out/graph.html`](../graphify-out/graph.html).
+`app/page.tsx`, `app/ru/page.tsx` and `app/en/page.tsx` render the async Server Component `LandingPage`, which loads all photos in parallel through `getLandingData()` (`app/lib/landing-data.ts`) and passes them down as props; every section it renders is a Client Component because they all call `useLanguage()`. The Graphify knowledge graph confirms this is the codebase's tightest coupling: **`useLanguage()` is the most-connected node (27 edges), ahead of `createClient()` (23)** — see the interactive map in [`graphify-out/graph.html`](../graphify-out/graph.html).
 
 ```mermaid
 flowchart TD
-    Home["page.tsx (server)"] --> H[Header] & Hero[HeroSection] & Ab[AboutSection] & G[GallerySection] & S[SafetySection] & Pr[PreparationSection] & T[TrainingSection] & Pc[PricingSection] & R[ReviewsSection] & Bk[BookingSection] & F[Footer]
-    Home -- "heroImageUrl prop (server-fetched)" --> Hero
-    G -. "useEffect getPhotos()" .-> SA[actions/gallery.ts]
-    Ab -. "useEffect getProfilePhoto()" .-> SS[actions/settings.ts]
+    Home["LandingPage.tsx (server)"] --> H[Header] & Hero[HeroSection] & Ab[AboutSection] & G[GallerySection] & S[SafetySection] & Pr[PreparationSection] & T[TrainingSection] & Pc[PricingSection] & R[ReviewsSection] & Bk[BookingSection] & F[Footer]
+    Home -- "heroImageUrl prop" --> Hero
+    Home -- "profilePhotoUrl prop" --> Ab
+    Home -- "photos prop" --> G
+    Home --> LD["lib/landing-data.ts"] --> SA[actions/gallery.ts] & SS[actions/settings.ts]
     Bk --> TWW[TreatwellWidget]
     subgraph i18n["LanguageContext ('use client', 27 inbound edges)"]
         LC[useLanguage → t]
@@ -49,7 +49,7 @@ flowchart TD
     H & Hero & Ab & G & S & Pr & T & Pc & R & Bk & F --> LC
 ```
 
-**Consequence:** nearly the whole landing renders client-side, and gallery/about images are absent from server HTML. Fixing the fetches is `openspec/changes/ssr-gallery-and-about`; removing the client-side i18n coupling requires per-language routes (below).
+**Consequence:** nearly the whole landing is hydrated on the client, but all photos are present in the server HTML. A failed photo read is logged and falls back to an Instagram prompt instead of breaking the page.
 
 ## i18n
 
@@ -79,7 +79,7 @@ sequenceDiagram
 ```
 
 - Clients: `app/lib/supabase.ts` (browser) and `app/lib/supabase-server.ts` (RSC/actions, cookie adapter). Both use the **anon key only** — authorization is delegated to Supabase RLS + the `is_admin` RPC. No service-role key exists in the app.
-- Mutations return the `ActionResult` discriminated union from `app/lib/actions.ts`; reads (`getPhotos`, `getHeroImage`, `getProfilePhoto`) currently swallow errors and return empty results (review finding 6.6).
+- Mutations return the `ActionResult` discriminated union from `app/lib/actions.ts`; reads (`getPhotos`, `getHeroImage`, `getProfilePhoto`) return empty results on a database error; `getPhotos` logs it, the two settings reads still swallow it (review finding 6.6).
 - Tables actually used: `gallery`, `site_settings` (keys `hero_image`, `profile_photo`), `audit_logs`. The generated `app/types/database.ts` also contains `services`, `reviews`, `promotions`, `course_*`, `visits`, `profiles` — schema shared with a larger project, unused by this frontend today but a ready-made foundation for the roadmap items (DB-driven reviews/pricing, courses).
 
 ## Admin area

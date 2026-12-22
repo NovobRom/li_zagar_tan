@@ -57,7 +57,7 @@ export interface Translations {
     title: string;
     subtitle: string;
     beforeAfter: string;
-    loading: string;
+    empty: string;
     imageAlt: string;
   };
   pricing: {

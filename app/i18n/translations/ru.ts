@@ -43,7 +43,7 @@ export const ru: Translations = {
     title: 'Результаты, которые говорят сами за себя',
     subtitle: '',
     beforeAfter: 'До / После',
-    loading: 'Фотографии загружаются...',
+    empty: 'Больше результатов — в Instagram:',
     imageAlt: 'Моментальный загар в Вильнюсе — результат',
   },
 

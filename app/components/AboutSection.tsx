@@ -2,24 +2,12 @@
 
 import { Award, Heart, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
-
-import { useState, useEffect } from 'react';
-import { getProfilePhoto } from '@/app/actions/settings';
 import { trackBookingClick } from '@/app/lib/analytics';
 import Image from 'next/image';
 import { blurDataURL } from '@/app/lib/shimmer';
 
-export default function AboutSection() {
+export default function AboutSection({ profilePhotoUrl }: { profilePhotoUrl: string | null }) {
   const { t } = useLanguage();
-  const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchPhoto() {
-      const url = await getProfilePhoto();
-      if (url) setProfilePhoto(url);
-    }
-    fetchPhoto();
-  }, []);
 
   const stats = [
     { label: t.about.experience, value: t.about.experienceYears },
@@ -40,9 +28,9 @@ export default function AboutSection() {
           {/* Photo */}
           <div className="relative order-1 lg:order-1">
             <div className="aspect-[4/5] max-w-sm mx-auto lg:max-w-none bg-gradient-to-br from-amber-100 to-orange-200 rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden relative">
-              {profilePhoto ? (
+              {profilePhotoUrl ? (
                 <Image
-                  src={profilePhoto}
+                  src={profilePhotoUrl}
                   alt="Li Zagar"
                   fill
                   className="object-cover"
@@ -90,9 +78,9 @@ export default function AboutSection() {
               {stats.map((stat, index) => (
                 <div
                   key={index}
-                  className="text-center p-3 sm:p-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl sm:rounded-2xl"
+                  className="min-w-0 text-center p-3 sm:p-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl sm:rounded-2xl"
                 >
-                  <div className="text-xl sm:text-2xl font-bold text-[#fbbf5d]">
+                  <div className="text-xl sm:text-2xl font-bold text-[#fbbf5d] break-words">
                     {stat.value}
                   </div>
                   <div className="text-xs sm:text-sm text-gray-600 mt-1">

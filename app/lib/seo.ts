@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { getHeroImage } from '@/app/actions/settings';
 import { SITE_URL } from '@/app/config/site';
 import { Language } from '@/app/i18n';
 
@@ -75,16 +74,4 @@ export function getLandingMetadata(lang: Language): Metadata {
       google: 'rJgAur9VJpeBY4EuOZf1U41F4dehA65a37L_5nPXuV8',
     },
   };
-}
-
-export async function getSafeHeroImage(): Promise<string | null> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return null;
-  }
-
-  try {
-    return await getHeroImage();
-  } catch {
-    return null;
-  }
 }

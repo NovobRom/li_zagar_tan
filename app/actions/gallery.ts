@@ -157,12 +157,16 @@ export async function deletePhoto(id: number | string, storagePath: string): Pro
 
 export async function getPhotos() {
     const supabase = await createClient();
-    const { data } = await supabase
+    const { data, error } = await supabase
         .from('gallery')
         .select('*')
         .order('display_order', { ascending: true })
         .order('created_at', { ascending: false })
         .returns<Tables<'gallery'>[]>();
+
+    if (error) {
+        console.error('Failed to read gallery photos:', error);
+    }
 
     return data || [];
 }

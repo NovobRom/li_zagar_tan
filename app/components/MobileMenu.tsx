@@ -46,7 +46,7 @@ export default function MobileMenu({
             {/* Mobile Menu Panel */}
             <div
                 id="mobile-menu"
-                className={`fixed top-0 right-0 h-full w-72 bg-white z-50 lg:hidden transform transition-transform duration-300 ease-out shadow-2xl ${isOpen ? 'translate-x-0' : 'translate-x-full'
+                className={`fixed top-0 right-0 h-full w-72 bg-white z-50 lg:hidden transform transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'
                     }`}
                 aria-hidden={!isOpen}
             >

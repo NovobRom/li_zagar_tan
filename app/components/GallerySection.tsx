@@ -1,48 +1,14 @@
 'use client';
 
-import { getPhotos } from '@/app/actions/gallery';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { INSTAGRAM_URL } from '@/app/config/site';
 import { trackInstagramClick } from '@/app/lib/analytics';
+import type { GalleryPhoto } from '@/app/lib/landing-data';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { blurDataURL } from '@/app/lib/shimmer';
 
-// Define the shape of a gallery item from Supabase
-interface GalleryItem {
-  id: number | string;
-  image_url: string;
-  storage_path: string;
-  created_at: string;
-}
-
-export default function GallerySection() {
+export default function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
   const { t } = useLanguage();
-  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchPhotos() {
-      try {
-        const photos = await getPhotos();
-
-        // Ensure strictly typed items with non-null values where required
-        const validPhotos = (photos || []).filter(p => p.image_url).map(p => ({
-          ...p,
-          image_url: p.image_url!,
-          storage_path: p.storage_path || '',
-        }));
-
-        setGalleryItems(validPhotos as GalleryItem[]);
-      } catch (error) {
-        console.error('Failed to fetch gallery items:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchPhotos();
-  }, []);
 
   return (
     <section id="gallery" className="py-12 sm:py-20 bg-white">
@@ -58,20 +24,16 @@ export default function GallerySection() {
         </div>
 
         {/* Gallery Grid */}
-        {loading ? (
-          <div className="flex justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600" />
-          </div>
-        ) : galleryItems.length > 0 ? (
+        {photos.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
-            {galleryItems.map((item, index) => (
+            {photos.map((photo, index) => (
               <div
-                key={item.id}
+                key={photo.id}
                 className="group relative aspect-square bg-gradient-to-br from-amber-100 to-orange-200 rounded-xl sm:rounded-2xl overflow-hidden shadow-md active:scale-[0.98] transition-all duration-200"
               >
                 <Image
-                  src={item.image_url}
-                  alt={`${t.gallery.imageAlt} ${index + 1}`}
+                  src={photo.url}
+                  alt={photo.alt ?? `${t.gallery.imageAlt} ${index + 1}`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 50vw, 33vw"
@@ -83,9 +45,7 @@ export default function GallerySection() {
           </div>
         ) : (
           <div className="text-center py-12 bg-gray-50 rounded-2xl border border-gray-100">
-            <p className="text-gray-500">{t.gallery.loading}</p>
-            {/* Fallback for empty state if needed - maybe show placeholders from before? 
-                For now keeping it clean as per "Results imply real photos" */}
+            <p className="text-gray-500">{t.gallery.empty}</p>
           </div>
         )}
 

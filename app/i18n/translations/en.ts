@@ -43,7 +43,7 @@ export const en: Translations = {
     title: 'Results that speak for themselves',
     subtitle: '',
     beforeAfter: 'Before / After',
-    loading: 'Photos are loading...',
+    empty: 'See more results on Instagram:',
     imageAlt: 'Spray tan in Vilnius — result',
   },
 
@@ -141,7 +141,7 @@ export const en: Translations = {
     clients: 'Happy clients',
     clientsCount: '500+',
     certifications: 'Certifications',
-    certificationsCount: 'Professional',
+    certificationsCount: 'Pro',
     qualities: {
       professional: 'Professionalism',
       individual: 'Individual approach',
