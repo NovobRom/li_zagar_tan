@@ -153,23 +153,23 @@ export const en: Translations = {
   safety: {
     title: 'Safety',
     intro:
-      'This is the most eco-friendly way to achieve a flawless tan while preserving the health and youth of your skin.',
+      'A tan without the sun or a sunbed: how it works and what to know before your visit.',
     points: [
       {
-        title: 'Natural composition',
-        text: 'The main component is sugarcane extract (DHA). It is a natural organic substance officially recognized as safe worldwide (FDA, SCCS).',
+        title: 'What’s in it',
+        text: 'The main ingredient is DHA (dihydroxyacetone), a plant-derived substance used in most self-tanning products.',
       },
       {
         title: 'Surface-level action',
-        text: 'The lotion interacts only with the upper (stratum corneum) layer of skin, which consists of dead cells, without penetrating deeper or entering the bloodstream.',
+        text: 'DHA reacts with the outermost layer of skin (stratum corneum), which is made of dead cells. As they shed, the tan gradually fades over 7–10 days.',
       },
       {
         title: 'No ultraviolet',
-        text: 'The procedure completely eliminates the risk of burns and photoaging. You get a tan without harming your skin cell DNA.',
+        text: 'There is no UV light during the session, so you cannot get burned. A spray tan does not protect you from the sun, though: you still need SPF outdoors.',
       },
       {
-        title: 'Suitable for everyone',
-        text: 'Thanks to its gentle action, the procedure is safe for those with sensitive skin, as well as during pregnancy and breastfeeding.',
+        title: 'When to wait',
+        text: 'During pregnancy it is better to postpone a spray tan: the effects of inhaling the mist have not been studied. If you have allergies, asthma or a skin condition, ask your doctor first.',
       },
     ],
   },
@@ -222,7 +222,7 @@ export const en: Translations = {
       {
         question: 'Why choose a spray tan instead of a solarium / tanning bed?',
         answer:
-          'Spray tanning is a completely UV-free, safe alternative to sunbeds with zero risk of sunburn or photoaging. A single 20-minute session equals up to 10 solarium visits, and the shade is tailored to your skin tone.',
+          'A spray tan gives you colour without UV light, so you cannot get burned during the session and your skin does not age from UV rays as it does on a sunbed. A single 20-minute session equals up to 10 solarium visits, and the shade is tailored to your skin tone. It does not protect you from the sun, so you still need SPF.',
       },
       {
         question: 'Will my spray tan look orange or streaky?',
@@ -235,9 +235,9 @@ export const en: Translations = {
           'The appointment takes about 20 minutes, and your tan lasts 7–10 days while fading evenly. Daily moisturizing after the first shower extends longevity by up to 30%.',
       },
       {
-        question: 'Is spray tanning safe during pregnancy or for sensitive skin?',
+        question: 'Can I get a spray tan during pregnancy or with sensitive skin?',
         answer:
-          'Yes. The active ingredient is natural sugarcane DHA, which only reacts with the outermost layer of dead skin cells and does not enter the bloodstream, making it safe for sensitive skin, pregnancy, and breastfeeding.',
+          'During pregnancy it is better to postpone a spray tan: the effects of inhaling the mist have not been studied. If you are breastfeeding, ask your doctor and tell the specialist: the lotion should be kept off the breasts and any area your baby touches. If your skin is sensitive, let us know in advance and ask to try the lotion on a small area first.',
       },
       {
         question: 'How do I book and which languages can I message in?',

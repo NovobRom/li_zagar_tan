@@ -153,23 +153,23 @@ export const lt: Translations = {
   safety: {
     title: 'Saugumas',
     intro:
-      'Tai ekologiškiausias būdas gauti nepriekaištingą įdegį, išsaugant odos sveikatą ir jaunystę.',
+      'Įdegis be saulės ir soliariumo: kaip tai veikia ir ką svarbu žinoti prieš vizitą.',
     points: [
       {
-        title: 'Natūrali sudėtis',
-        text: 'Pagrindinis komponentas — cukranendrių ekstraktas (DHA). Tai natūrali organinė medžiaga, oficialiai pripažinta saugia visame pasaulyje (FDA, SCCS).',
+        title: 'Kas sudėtyje',
+        text: 'Pagrindinis komponentas — DHA (dihidroksiacetonas). Tai augalinės kilmės medžiaga, naudojama daugumoje savaiminio įdegio priemonių.',
       },
       {
         title: 'Paviršinis poveikis',
-        text: 'Losjonas sąveikauja tik su viršutiniu (raginiu) odos sluoksniu, kuris sudarytas iš negyvų ląstelių, neįsiskverbdamas gilyn ir nepatekdamas į kraujotaką.',
+        text: 'DHA reaguoja su viršutiniu (raginiu) odos sluoksniu, kurį sudaro negyvos ląstelės. Kartu su jomis įdegis palaipsniui nyksta per 7–10 dienų.',
       },
       {
-        title: 'Jokio ultravioleto',
-        text: 'Procedūra visiškai pašalina nudegimų ir fotosenėjimo riziką. Įdegis gaunamas nepažeidžiant odos ląstelių DNR.',
+        title: 'Be ultravioleto',
+        text: 'Procedūros metu nėra UV spindulių, todėl nudegti neįmanoma. Tačiau nuo saulės toks įdegis neapsaugo: lauke vis tiek reikia kremo su SPF.',
       },
       {
-        title: 'Universalumas',
-        text: 'Dėl švelnaus poveikio procedūra leidžiama turinčioms jautrią odą, taip pat nėštumo ir laktacijos metu.',
+        title: 'Kada verta palaukti',
+        text: 'Nėštumo metu purškiamą įdegį geriau atidėti: išpurkšto losjono įkvėpimo poveikis nėra ištirtas. Jei turite alergiją, sergate astma ar odos ligomis, pirmiausia pasitarkite su gydytoju.',
       },
     ],
   },
@@ -222,7 +222,7 @@ export const lt: Translations = {
       {
         question: 'Kuo purškiamas įdegis geresnis už soliariumą?',
         answer:
-          'Purškiamas įdegis yra visiškai saugi alternatyva soliariumui be UV spindulių, nudegimų ir odos fotosenėjimo rizikos. Vos viena 20 minučių procedūra atstoja iki 10 apsilankymų soliariume, o atspalvis parenkamas individualiai pagal jūsų odos tipą.',
+          'Purškiamas įdegis suteikia atspalvį be UV spindulių, todėl procedūros metu neįmanoma nudegti, o oda nesensta nuo ultravioleto kaip soliariume. Vos viena 20 minučių procedūra atstoja iki 10 apsilankymų soliariume, o atspalvis parenkamas individualiai pagal jūsų odos tipą. Nuo saulės toks įdegis neapsaugo, todėl SPF vis tiek reikalingas.',
       },
       {
         question: 'Ar įdegis neatrodys oranžinis ar dėmėtas?',
@@ -235,9 +235,9 @@ export const lt: Translations = {
           'Pati procedūra užtrunka apie 20 minučių, o įdegis išlieka 7–10 dienų ir nusiplauna tolygiai. Reguliarus odos drėkinimas lengvu kremu po pirmojo dušo prailgina efektą iki 30%.',
       },
       {
-        question: 'Ar purškiamas įdegis saugus nėštumo metu ir jautriai odai?',
+        question: 'Ar purškiamas įdegis tinka nėštumo metu ir jautriai odai?',
         answer:
-          'Taip. Pagrindinis komponentas — natūralus cukranendrių ekstraktas (DHA), veikiantis tik viršutinį odos sluoksnį ir nepatenkantis į kraujotaką, todėl procedūra tinka jautriai odai, nėštumo bei žindymo laikotarpiu.',
+          'Nėštumo metu purškiamą įdegį geriau atidėti: išpurkšto losjono įkvėpimo poveikis nėra ištirtas. Jei maitinate krūtimi, pasitarkite su gydytoju ir įspėkite meistrę: losjono nereikėtų purkšti ant krūtų ir vietų, prie kurių liečiasi kūdikis. Jei jūsų oda jautri, pasakykite apie tai iš anksto ir paprašykite pirmiausia išbandyti losjoną ant nedidelio odos ploto.',
       },
       {
         question: 'Kaip užsiregistruoti vizitui ir ar galima parašyti žinute?',
