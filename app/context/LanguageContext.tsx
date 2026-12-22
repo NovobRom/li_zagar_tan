@@ -8,8 +8,9 @@ import React, {
   useSyncExternalStore,
   ReactNode,
 } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { translations, Language, Translations } from '@/app/i18n';
+import { getLandingTitle } from '@/app/lib/seo';
 
 interface LanguageContextType {
   language: Language;
@@ -46,7 +47,6 @@ function subscribeLanguageStore(callback: () => void) {
 
 export function LanguageProvider({ children, defaultLanguage = 'lt' }: LanguageProviderProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const routeLanguage = getRouteLanguage(pathname);
 
   const storedLanguage = useSyncExternalStore(
@@ -73,16 +73,19 @@ export function LanguageProvider({ children, defaultLanguage = 'lt' }: LanguageP
       if (routeLanguage !== null) {
         const targetPath = lang === 'lt' ? '/' : `/${lang}`;
         if (pathname !== targetPath) {
-          router.push(targetPath);
+          // Every translation is already in the browser, so only the URL changes. A router
+          // navigation would wait for the server and remount the page with the booking widget.
+          window.history.pushState(null, '', targetPath);
         }
       }
     },
-    [pathname, routeLanguage, router]
+    [pathname, routeLanguage]
   );
 
   useEffect(() => {
     document.documentElement.lang = language;
     if (routeLanguage !== null) {
+      document.title = getLandingTitle(routeLanguage);
       localStorage.setItem('language', routeLanguage);
       document.cookie = `language=${routeLanguage}; path=/; max-age=31536000`;
     }

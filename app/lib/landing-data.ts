@@ -6,7 +6,8 @@ import { Language } from '@/app/i18n';
 export interface GalleryPhoto {
   id: string;
   url: string;
-  alt: string | null;
+  /** Per language: the visitor can switch language without a new server request. */
+  alt: Record<Language, string | null>;
 }
 
 export interface LandingData {
@@ -26,17 +27,27 @@ async function safeRead<T>(label: string, read: () => Promise<T>, fallback: T): 
   }
 }
 
-async function getGalleryPhotos(lang: Language): Promise<GalleryPhoto[]> {
+async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
   const rows = await getPhotos();
 
   return rows.flatMap((row) =>
     row.image_url
-      ? [{ id: row.id, url: row.image_url, alt: row[`alt_text_${lang}`]?.trim() || null }]
+      ? [
+          {
+            id: row.id,
+            url: row.image_url,
+            alt: {
+              lt: row.alt_text_lt?.trim() || null,
+              ru: row.alt_text_ru?.trim() || null,
+              en: row.alt_text_en?.trim() || null,
+            },
+          },
+        ]
       : []
   );
 }
 
-export async function getLandingData(lang: Language): Promise<LandingData> {
+export async function getLandingData(): Promise<LandingData> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     return { heroImageUrl: null, profilePhotoUrl: null, photos: [] };
   }
@@ -44,7 +55,7 @@ export async function getLandingData(lang: Language): Promise<LandingData> {
   const [heroImageUrl, profilePhotoUrl, photos] = await Promise.all([
     safeRead('hero image', getHeroImage, null),
     safeRead('profile photo', getProfilePhoto, null),
-    safeRead('gallery photos', () => getGalleryPhotos(lang), []),
+    safeRead('gallery photos', getGalleryPhotos, []),
   ]);
 
   return { heroImageUrl, profilePhotoUrl, photos };
