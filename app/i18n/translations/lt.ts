@@ -175,6 +175,12 @@ export const lt: Translations = {
   // Preparation Section
   preparation: {
     title: 'Pasiruošimas ir priežiūra',
+    timeline: [
+      { when: '24 val. prieš', what: 'Šveitimas ir skutimasis' },
+      { when: '20 min', what: 'Procedūra' },
+      { when: 'Po ~8 val.', what: 'Pirmas dušas' },
+      { when: '7–10 dienų', what: 'Įdegis laikosi ir nusiplauna tolygiai' },
+    ],
     beforeTitle: 'Pasiruošimas (24 val. iki procedūros)',
     beforeItems: [
       'Kruopščiai nuvalykite odą šveitikliu, pilingu ar kempine.',
@@ -209,7 +215,7 @@ export const lt: Translations = {
       'Dalinuosi ne tik tepimo technika, bet ir savo darbo patirtimi industrijoje: tuo, kas tikrai padeda užaugti iki pasitikėjimo savimi lygio meistro.',
     closingNote:
       'Jei norite pradėti, mielai padėsiu jums gražiai ir kompetentingai įžengti į šią sritį.',
-    cta: '📩 Dėl išsamios informacijos ir registracijos apsilankykite mano Instagram.',
+    cta: 'Dėl išsamios informacijos ir registracijos apsilankykite mano Instagram.',
   },
 
   // FAQ Section

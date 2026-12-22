@@ -123,6 +123,7 @@ export interface Translations {
   };
   preparation: {
     title: string;
+    timeline: { when: string; what: string }[];
     beforeTitle: string;
     beforeItems: string[];
     afterTitle: string;

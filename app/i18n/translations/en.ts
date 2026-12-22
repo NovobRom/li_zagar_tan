@@ -175,6 +175,12 @@ export const en: Translations = {
   // Preparation Section
   preparation: {
     title: 'Preparation & Aftercare',
+    timeline: [
+      { when: '24 h before', what: 'Scrub and shave' },
+      { when: '20 min', what: 'The session' },
+      { when: '~8 h after', what: 'First shower' },
+      { when: '7–10 days', what: 'The tan lasts and fades evenly' },
+    ],
     beforeTitle: 'Preparation (24 hours before the procedure)',
     beforeItems: [
       'Thoroughly cleanse your skin with a scrub, peeling, or washcloth.',
@@ -209,7 +215,7 @@ export const en: Translations = {
       'I share not just the application technique, but my industry experience — what truly helps you grow into a confident professional.',
     closingNote:
       'If you want to get started, I would be happy to help you enter this field beautifully and professionally.',
-    cta: '📩 For detailed information and enrollment, visit my Instagram.',
+    cta: 'For detailed information and enrollment, visit my Instagram.',
   },
 
   // FAQ Section

@@ -1,134 +1,109 @@
 'use client';
 
-import { Sparkles, Clock, Shield } from 'lucide-react';
+import { Instagram, MapPin, Star } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatRating } from '@/app/config/reviews';
 import { INSTAGRAM_URL, MAPS_URL } from '@/app/config/site';
-import { formatPrice } from '@/app/lib/format';
+import { formatPrice, keepRanges } from '@/app/lib/format';
 import { trackBookingClick, trackInstagramClick, trackMapsClick } from '@/app/lib/analytics';
 import Image from 'next/image';
 
 export default function HeroSection({ heroImageUrl }: { heroImageUrl: string | null }) {
   const { language, t } = useLanguage();
 
-  const features = [
-    { icon: Clock, text: t.hero.features.duration },
-    { icon: Shield, text: t.hero.features.professional },
-    { icon: Sparkles, text: t.hero.features.natural },
-  ];
+  const features = [t.hero.features.duration, t.hero.features.professional, t.hero.features.natural];
 
   return (
-    <section id="hero" className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 pt-16 sm:pt-20">
-      <div className="py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
-
-            {/* Image - First on mobile */}
-            <div className="relative w-full max-w-md mx-auto lg:max-w-none lg:order-last">
-              <div className="aspect-[4/3] sm:aspect-[3/4] bg-gradient-to-br from-amber-200 to-orange-300 rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden relative">
-                {heroImageUrl ? (
-                  <Image
-                    src={heroImageUrl}
-                    alt={t.hero.imageAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 480px) 100vw, (max-width: 1023px) 448px, (max-width: 1280px) 50vw, 616px"
-                    priority
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-white/50 text-base font-medium">
-                    {t.gallery.beforeAfter}
-                  </div>
-                )}
-              </div>
-              {/* Floating badge - Visible on mobile and desktop */}
-              <div className="block absolute -bottom-3 right-3 sm:-bottom-4 sm:right-4 lg:-bottom-6 lg:-right-6 bg-white rounded-xl sm:rounded-2xl shadow-lg px-3 py-2 sm:p-5 rotate-2 sm:rotate-3 hover:rotate-0 transition-transform">
-                <div className="text-center">
-                  <div className="text-lg sm:text-2xl font-bold text-amber-700">
-                    {formatPrice(t.pricing.services.fullBody.price, language)}
-                  </div>
-                  <div className="text-[11px] sm:text-sm text-gray-600">{t.common.fullBody}</div>
+    <section id="hero" className="bg-sand pt-16 sm:pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-16">
+        <div className="flex flex-col lg:grid lg:grid-cols-12 gap-7 lg:gap-16 items-center">
+          {/* Image - First on mobile */}
+          <div className="relative w-full max-w-md mx-auto lg:max-w-none lg:order-last lg:col-span-5">
+            <div className="aspect-[4/3] sm:aspect-[3/4] bg-line rounded-2xl overflow-hidden relative">
+              {heroImageUrl ? (
+                <Image
+                  src={heroImageUrl}
+                  alt={t.hero.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 480px) 100vw, (max-width: 1023px) 448px, (max-width: 1280px) 42vw, 500px"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-ink-soft text-base font-medium">
+                  {t.gallery.beforeAfter}
                 </div>
-              </div>
+              )}
+            </div>
+            <p className="absolute -bottom-px -left-px bg-sand rounded-tr-2xl pr-5 pt-3 sm:pr-7 sm:pt-4 flex items-baseline gap-2.5 text-ink">
+              <span className="font-display text-2xl sm:text-4xl">
+                {formatPrice(t.pricing.services.fullBody.price, language)}
+              </span>
+              <span className="text-sm sm:text-base text-ink-soft">{t.common.fullBody}</span>
+            </p>
+          </div>
+
+          {/* Text Content */}
+          <div className="w-full lg:col-span-7">
+            <h1 className="font-display text-ink text-[2rem] sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-[-0.015em] text-balance">
+              {t.hero.title}
+            </h1>
+            <p className="mt-4 sm:mt-6 text-lg lg:text-xl text-ink-soft leading-relaxed max-w-[36ch] text-pretty">
+              {keepRanges(t.hero.subtitle)}
+            </p>
+
+            <div className="mt-6 sm:mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <a
+                href="#booking"
+                onClick={() => trackBookingClick('hero')}
+                className="btn-primary sm:px-9 sm:py-4 text-lg"
+              >
+                {t.common.bookNow}
+              </a>
+              <p className="flex items-center justify-center gap-2 text-sm text-ink-soft">
+                <span className="flex gap-0.5" aria-hidden="true">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-brand-gold-deep text-brand-gold-deep" />
+                  ))}
+                </span>
+                {formatRating(t.common.rating)}
+              </p>
             </div>
 
-            {/* Text Content */}
-            <div className="space-y-5 sm:space-y-6 text-center lg:text-left">
-              <div className="space-y-3">
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
-                  <span className="bg-gradient-to-r from-amber-700 via-brand-copper to-orange-700 bg-clip-text text-transparent">
-                    {t.hero.title}
-                  </span>
-                </h1>
-                <p className="text-base sm:text-lg lg:text-xl text-ink-soft leading-relaxed">
-                  {t.hero.subtitle}
-                </p>
-              </div>
-
-              {/* Features - plain wrapping list on mobile, cards from sm */}
-              <div className="flex flex-wrap justify-center gap-x-3 gap-y-1.5 sm:grid sm:grid-cols-3 sm:gap-4">
-                {features.map((feature, index) => {
-                  const Icon = feature.icon;
-                  return (
-                    <div
-                      key={index}
-                      className="flex items-center gap-1 sm:flex-col sm:gap-2 sm:text-center sm:p-4 lg:px-2 xl:px-4 sm:bg-white/60 sm:backdrop-blur-sm sm:rounded-2xl sm:shadow-sm"
-                    >
-                      <Icon className="w-4 h-4 sm:w-7 sm:h-7 text-brand-gold flex-shrink-0" aria-hidden="true" />
-                      <span className="text-xs sm:text-sm lg:text-xs xl:text-sm font-medium text-gray-700 leading-tight">
-                        {feature.text}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* CTA Button */}
-              <div className="space-y-3">
-                <a
-                  href="#booking"
-                  onClick={() => trackBookingClick('hero')}
-                  className="inline-block w-full sm:w-auto px-6 py-3 sm:py-4 bg-gradient-to-r from-amber-500 via-brand-gold to-orange-500 hover:from-amber-600 hover:to-orange-600 text-ink text-base sm:text-lg font-semibold rounded-full shadow-lg active:scale-[0.98] transition-all duration-200 text-center"
+            <ul className="mt-8 sm:mt-12 grid sm:grid-cols-3 border-t border-line sm:gap-6">
+              {features.map((feature) => (
+                <li
+                  key={feature}
+                  className="py-3 sm:py-4 border-b border-line sm:border-b-0 text-base font-medium text-ink"
                 >
-                  {t.common.bookNow}
-                </a>
-                <p className="text-sm text-gray-600 flex items-center justify-center lg:justify-start gap-2">
-                  <span className="text-brand-gold" aria-hidden="true">★★★★★</span>
-                  <span className="text-xs sm:text-sm">{formatRating(t.common.rating)}</span>
-                </p>
-              </div>
+                  {feature}
+                </li>
+              ))}
+            </ul>
 
-              {/* Contact Info */}
-              <div className="pt-4 border-t border-gray-200 space-y-1.5 text-sm">
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackMapsClick('hero')}
-                  className="text-gray-600 hover:text-amber-700 transition-colors inline-flex items-center gap-1"
-                  aria-label={`Google Maps: ${t.common.address}`}
-                >
-                  📍 <span className="underline underline-offset-2">{t.common.address}</span>
-                </a>
-                <p className="text-gray-600">
-                  📸{' '}
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackInstagramClick('hero')}
-                    className="text-amber-700 font-medium"
-                    aria-label={`Instagram: ${t.common.instagram}`}
-                  >
-                    {t.common.instagram}
-                  </a>
-                </p>
-              </div>
-
-              {/* Procedure Description */}
-              <p className="text-ink-soft leading-relaxed text-sm sm:text-base">
-                {t.about.procedureDescription}
-              </p>
+            <div className="mt-5 sm:mt-6 flex flex-wrap gap-x-7 gap-y-2 text-base">
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackMapsClick('hero')}
+                className="text-link inline-flex items-center gap-2 py-1"
+                aria-label={`Google Maps: ${t.common.address}`}
+              >
+                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                {t.common.address}
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackInstagramClick('hero')}
+                className="text-link inline-flex items-center gap-2 py-1"
+                aria-label={`Instagram: ${t.common.instagram}`}
+              >
+                <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+                {t.common.instagram}
+              </a>
             </div>
           </div>
         </div>

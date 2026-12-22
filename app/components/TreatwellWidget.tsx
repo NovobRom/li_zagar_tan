@@ -56,7 +56,7 @@ export default function TreatwellWidget({ className = '' }: TreatwellWidgetProps
       <div
         id="wahanda-online-booking-widget-iframe"
         data-widget-url="https://book.treatwell.lt/salonas/472902/meniu/"
-        className="w-full max-w-full min-w-0 bg-white rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-full min-w-0 bg-white rounded-2xl overflow-hidden"
         style={{ minHeight: '600px' }}
       />
 

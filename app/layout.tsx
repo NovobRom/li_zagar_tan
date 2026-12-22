@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Tenor_Sans } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
 import './globals.css';
@@ -17,6 +17,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+});
+
+const tenorSans = Tenor_Sans({
+  variable: '--font-tenor',
+  weight: '400',
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
 });
 
 function isValidLanguage(value: string | null | undefined): value is Language {
@@ -56,7 +62,7 @@ export default async function RootLayout({
 
   return (
     <html lang={lang}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${tenorSans.variable} antialiased`}>
         <LanguageProvider defaultLanguage={lang}>
           {children}
           <CookieConsent />
